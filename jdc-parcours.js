@@ -267,13 +267,28 @@
      · La croix le range pour une semaine sur cet appareil, puis il revient
        (demande de Flo du 19 novembre : « il réapparaît une fois par semaine,
        même si on l'efface »). La clé garde l'heure de la fermeture.
-       Pour le faire revenir tout de suite avec un autre texte : changer la clé. */
-  var CLE_BANDEAU = 'jdc-recre-bandeau-2027';
+       Pour le faire revenir tout de suite avec un autre texte : changer la clé.
+     6 décembre 2026 : demande de Flo, « en janvier, le site fait peau neuve »,
+     sur toutes les pages, dans le même bandeau que La Récré (texte choisi :
+     « En janvier, le site fait peau neuve : plus beau, et plus simple pour
+     retrouver vos jeux. »). Nouvelle clé pour qu'il revienne chez ceux qui
+     l'avaient fermé. Les pages qui ne sont pas des jeux (accueil, projet…)
+     chargent aussi ce fichier : le bandeau y reste toujours en haut. */
+  var CLE_BANDEAU = 'jdc-bandeau-peau-neuve-2027';
   var RE_DEPART = /^\s*(▶\s*)?(Commencer|Jouer|C[’']est parti|Démarrer|Lancer|On commence|On y va)/i;
   var PAGES_LIBRES = { jeux: 1, carnet: 1 };   /* pas d'écran de départ : toujours en haut */
+  /* les jeux dont l'adresse ne commence pas par « jeu_ » */
+  var JEUX_SANS_PREFIXE = { 'ca-vous-revient': 1, geographie: 1, 'objets-autrefois': 1, 'racontez-moi': 1 };
   function nomPage() {
     var p = String(global.location.pathname || '').split('/').pop().replace(/\.html$/, '');
     return p || 'accueil';
+  }
+  /* Une page sans écran de départ : le catalogue, le carnet, et toutes les pages
+     qui ne sont pas des jeux. Le bandeau y reste en haut, sans suivre de bouton. */
+  function pageLibre() {
+    var n = nomPage();
+    if (PAGES_LIBRES[n]) return true;
+    return !(/^jeu_/.test(n) || JEUX_SANS_PREFIXE[n]);
   }
   var UNE_SEMAINE = 7 * 24 * 3600 * 1000;
   function bandeauRange() {
@@ -315,7 +330,7 @@
   }
   /* En haut, il ne doit pas faire sortir le bouton de départ de l'écran. */
   function verifierPlace(d) {
-    if (d.className === 'dessous' || PAGES_LIBRES[nomPage()]) return;
+    if (d.className === 'dessous' || pageLibre()) return;
     var c = d._cible;
     if (!c || !document.contains(c) || !visible(c)) return;
     var bas = basDe(c), h = global.innerHeight;
@@ -323,7 +338,7 @@
   }
   /* Pendant la partie, l'écran de départ disparaît : le bandeau aussi. */
   function suivreEcran(d) {
-    if (PAGES_LIBRES[nomPage()] || !d._cible) return;
+    if (pageLibre() || !d._cible) return;
     function voir() {
       if (!d.parentNode) return;
       var c = d._cible;
@@ -353,6 +368,7 @@
         '#jdc-bandeau-recre p{flex:1 1 auto;min-width:0;margin:0;padding:0;color:inherit;font:inherit;' +
         'font-weight:400;font-style:normal;text-align:left;letter-spacing:normal;text-transform:none;opacity:1}' +
         '#jdc-bandeau-recre strong{font-weight:700;color:inherit}' +
+        '#jdc-bandeau-recre .jdc-peau-neuve{display:block;margin:0 0 2px}' +
         '#jdc-bandeau-recre a{display:inline-block;margin:3px 0 1px;padding:4px 14px;border-radius:999px;' +
         'background:#f7f3ea;color:#2d6a4f;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.4}' +
         '#jdc-bandeau-recre a:focus-visible,#jdc-bandeau-recre button:focus-visible{outline:3px solid #c8922a;outline-offset:2px}' +
@@ -367,9 +383,18 @@
     var d = document.createElement('div');
     d.id = 'jdc-bandeau-recre';
     d.setAttribute('role', 'region');
-    d.setAttribute('aria-label', 'La Récré des Jardins');
+    d.setAttribute('aria-label', 'Nouvelles des Jardins');
     var p = document.createElement('p');
-    p.appendChild(document.createTextNode('Bientôt\u00A0: '));
+    /* 1re ligne : la peau neuve de janvier (6 décembre 2026) */
+    var pn = document.createElement('span');
+    pn.className = 'jdc-peau-neuve';
+    var pns = document.createElement('strong');
+    pns.textContent = 'En janvier, le site fait peau neuve';
+    pn.appendChild(pns);
+    pn.appendChild(document.createTextNode('\u00A0: plus beau, et plus simple pour retrouver vos jeux.'));
+    p.appendChild(pn);
+    /* 2e ligne : La Récré */
+    p.appendChild(document.createTextNode('Bientôt aussi\u00A0: '));
     var s = document.createElement('strong');
     s.textContent = 'La Récré des Jardins';
     p.appendChild(s);
@@ -393,7 +418,7 @@
     d.appendChild(p);
     d.appendChild(x);
 
-    d._cible = PAGES_LIBRES[nomPage()] ? null : boutonDeDepart(false);
+    d._cible = pageLibre() ? null : boutonDeDepart(false);
     var bas0 = d._cible ? basDe(d._cible) : 0;
 
     /* collé aux bords même quand la page a une marge intérieure */
