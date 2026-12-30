@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>(function(){var m=/[?&]sans-mesure=([01])(&|#|$)/.exec(location.search),k='jdc-sans-mesure',s=!!(m&&m[1]==='1');try{if(m)s?localStorage.setItem(k,'1'):localStorage.removeItem(k);else s=localStorage.getItem(k)==='1'}catch(e){}if(s)window['ga-disable-G-NT825E8XDT']=true})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NT825E8XDT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-NT825E8XDT");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>On en parle · jeu de conversation gratuit · Les Jardins de Célestine</title>
+<meta name="description" content="Une situation de tous les jours, ou deux façons de vivre à comparer : chacun dit ce qu'il ferait, ce qu'il préfère, et pourquoi. Pour discuter en famille ou en groupe. Gratuit, sans inscription, et les cartes à imprimer.">
+<link rel="canonical" href="https://jardinsdecelestine.com/jeu_on_en_parle">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parchment:#eee8d5; --sepia:#5c3d1e; --gold:#c8922a;
+  --green:#2d6a4f; --card:#f7f3ea; --shadow:rgba(28,18,8,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--parchment);
+  background-image:radial-gradient(ellipse at 20% 10%,rgba(200,146,42,.08) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 90%,rgba(45,106,79,.06) 0%,transparent 55%);
+  min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#1c1208}
+
+.jdc-retour{display:block;text-align:center;padding:16px 8px;font-size:.74rem;
+  color:var(--sepia);opacity:.55;text-decoration:none;letter-spacing:.1em;
+  text-transform:uppercase}
+.jdc-retour:hover{opacity:1}
+header{text-align:center;padding:18px 20px 12px;
+  border-bottom:1px solid rgba(200,146,42,.2)}
+header h1{font-family:'Atkinson Hyperlegible',sans-serif;
+  font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700;color:var(--sepia)}
+header h1 em{color:var(--gold);font-style:normal}
+header p{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sepia);opacity:.55;margin-top:3px}
+.divider{width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:7px auto 0}
+main{max-width:760px;margin:0 auto;padding:22px 16px 8px}
+
+/* !important : #accueil porte un display:flex posé par un sélecteur d'id,
+   qui l'emporterait sur .ecran[hidden]. Défaut déjà commis, plus jamais. */
+.ecran[hidden]{display:none !important}
+
+/* ══ Écran de départ : le motif des jeux du site, copié tel quel ══ */
+#accueil{display:flex;flex-direction:column;align-items:center;gap:24px;
+  text-align:center}
+#accueil h2{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.3rem;
+  font-weight:700;color:var(--sepia)}
+.chapo{max-width:540px;font-size:1.05rem;line-height:1.6;color:#3a2a16}
+.opt-group{display:flex;flex-direction:column;align-items:center;gap:10px;
+  width:100%;max-width:500px}
+.opt-label{font-size:.8rem;font-weight:700;color:var(--sepia);
+  letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+.lvl-card{display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:var(--card);border:2.5px solid rgba(200,146,42,.3);
+  border-radius:12px;padding:16px 20px;cursor:pointer;transition:all .2s;
+  box-shadow:0 2px 8px var(--shadow);min-width:130px;text-align:center}
+.lvl-card:hover{border-color:var(--gold)}
+.lvl-card.active{border-color:var(--gold);background:rgba(200,146,42,.07);
+  box-shadow:0 4px 16px rgba(200,146,42,.2)}
+.lvl-card:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.lvl-card .lvl-ico{font-size:1.8rem}
+.lvl-card .lvl-name{font-family:'Atkinson Hyperlegible',sans-serif;
+  font-size:.95rem;font-weight:700;color:var(--sepia)}
+.lvl-card .lvl-ops{font-size:.75rem;color:var(--sepia);opacity:.6;
+  margin-top:2px;max-width:108px;line-height:1.35}
+
+.ob{background:var(--card);border:2.5px solid rgba(200,146,42,.35);
+  border-radius:8px;padding:10px 20px;cursor:pointer;
+  font-family:'Atkinson Hyperlegible',sans-serif;font-size:1rem;
+  font-weight:700;color:var(--sepia);transition:all .2s;
+  box-shadow:0 2px 8px var(--shadow);min-height:44px}
+.ob:hover{border-color:var(--gold)}
+.ob.active{background:var(--gold);color:#fff;border-color:var(--gold);
+  box-shadow:0 4px 14px rgba(200,146,42,.4)}
+.ob:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+.btn-start{padding:14px 42px;background:var(--gold);color:#fff;border:none;
+  border-radius:8px;cursor:pointer;
+  font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.05rem;
+  font-weight:700;letter-spacing:.05em;min-height:48px;
+  box-shadow:0 5px 18px rgba(200,146,42,.4);
+  transition:background .2s,transform .15s}
+.btn-start:hover{background:#b07820;transform:translateY(-2px)}
+.btn-start:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.btn{display:inline-block;padding:11px 24px;background:var(--gold);color:#fff;
+  border:none;border-radius:8px;
+  font-family:'Atkinson Hyperlegible',sans-serif;font-size:.92rem;
+  font-weight:700;cursor:pointer;min-height:44px;
+  box-shadow:0 4px 14px rgba(200,146,42,.35)}
+.btn:hover{background:#b07820}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.discret{background:none;border:none;font-family:'Nunito',sans-serif;
+  font-size:.92rem;color:var(--green);cursor:pointer;text-decoration:underline;
+  padding:10px 12px;min-height:44px}
+
+/* ══ La question ══ */
+#jeu{display:flex;flex-direction:column;gap:20px;align-items:center}
+.plateau{width:100%;background:var(--card);border-radius:16px;
+  border:1px solid rgba(200,146,42,.3);box-shadow:0 4px 18px var(--shadow);
+  padding:38px 28px;text-align:center}
+.question{font-family:'Atkinson Hyperlegible',sans-serif;
+  font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.5;color:#1c1208}
+.contexte{font-size:1rem;color:var(--sepia);opacity:.75;margin-bottom:10px}
+.props{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px}
+.opt{font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;
+  background:var(--card);color:var(--sepia);
+  border:2.5px solid rgba(200,146,42,.45);border-radius:14px;cursor:pointer;
+  box-shadow:0 2px 8px var(--shadow);font-size:1.35rem;padding:20px 24px;
+  min-height:66px;width:100%;font-variant-numeric:tabular-nums;
+  transition:border-color .15s,background .15s,opacity .25s}
+.opt:hover{border-color:var(--gold);background:#fffdf7}
+.opt:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* Une proposition écartée s'efface. Elle ne se barre pas, ne rougit pas. */
+.opt.ecartee{opacity:.3;pointer-events:none;box-shadow:none;
+  border-color:rgba(200,146,42,.2)}
+.opt.trouvee{background:var(--green);border-color:var(--green);color:#fff}
+.suite{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  align-items:center}
+
+.ou{font-size:.8rem;color:var(--sepia);opacity:.5;letter-spacing:.1em;
+  text-transform:uppercase}
+
+/* ══ Comment s'en servir ══ */
+#regles h2{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.15rem;
+  color:var(--sepia);margin:20px 0 10px}
+#regles h2:first-child{margin-top:0}
+#regles ul{list-style:none}
+#regles li{margin-bottom:12px;line-height:1.6;font-size:1rem;color:#3a2a16}
+#regles b{color:var(--sepia);display:block}
+.avert{background:var(--card);border-left:4px solid var(--gold);
+  padding:14px 16px;border-radius:0 8px 8px 0;font-size:.95rem;line-height:1.6}
+.bas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  margin:26px 0 6px}
+.jdc-legal{text-align:center;padding:20px 14px 26px;font-size:.78rem;
+  line-height:1.6;color:var(--sepia);opacity:.6}
+.jdc-legal a{color:inherit}
+@media (max-width:520px){
+  .btn-start,.btn{width:100%}
+  .plateau{padding:30px 18px}
+}
+
+/* les confettis de la trame commune */
+.cp{position:fixed;top:-10px;width:9px;height:9px;border-radius:2px;z-index:60;pointer-events:none;animation:fall 2.6s ease-in forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.jdc-apropos{max-width:680px;margin:28px auto 8px;padding:0 16px;
+  font-family:'Nunito',system-ui,-apple-system,sans-serif;color:#5c3d1e;}
+.jdc-apropos>summary{cursor:pointer;list-style:none;font-size:.86rem;
+  letter-spacing:.02em;opacity:.62;padding:9px 0;text-align:center;
+  border-top:1px solid rgba(92,61,30,.16);}
+.jdc-apropos>summary::-webkit-details-marker{display:none}
+.jdc-apropos>summary::after{content:' \203A';display:inline-block;
+  transform:rotate(90deg);margin-left:5px;opacity:.7}
+.jdc-apropos[open]>summary::after{transform:rotate(-90deg)}
+.jdc-apropos>summary:hover,.jdc-apropos>summary:focus-visible{opacity:.95}
+.jdc-apropos .corps{font-size:.9rem;line-height:1.65;padding:6px 2px 18px;
+  text-align:left;opacity:.9}
+.jdc-apropos h2{font-size:.95rem;margin:16px 0 5px;color:#5c3d1e;
+  font-weight:700}
+.jdc-apropos p{margin:0 0 10px}
+.jdc-apropos ul{margin:0 0 10px;padding-left:20px}
+.jdc-apropos li{margin-bottom:5px}
+.jdc-apropos a{color:#2d6a4f}
+.hc .jdc-apropos{color:#000}
+.hc .jdc-apropos h2{color:#000}
+.hc .jdc-apropos>summary{opacity:1;border-top-color:#000}
+
+/* ══ Ce qui s'ajoute à la page de Rendre la monnaie (15 novembre 2026) ══ */
+#jeu [hidden]{display:none !important}
+.pouce{margin:-8px 0 -6px;font-size:.92rem}
+.pouce-texte{width:100%;max-width:520px;text-align:center;font-size:1.02rem;line-height:1.5;color:var(--sepia);
+  background:rgba(200,146,42,.09);border-radius:10px;padding:10px 14px}
+.trouve{width:100%;max-width:520px;text-align:center;font-size:1.05rem;line-height:1.5;
+  color:var(--green);font-weight:700}
+/* deux propositions effacées : le jeu propose son calcul et demande son avis */
+.daccord{width:100%;max-width:520px;background:var(--card);border:2px solid rgba(200,146,42,.6);
+  border-radius:14px;padding:18px 18px 16px;text-align:center;box-shadow:0 4px 14px var(--shadow)}
+.daccord p{font-size:1.08rem;line-height:1.55;color:#1c1208;margin:0 0 10px}
+.daccord strong{color:var(--sepia)}
+.daccord .d-question{font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;color:var(--sepia);margin-bottom:14px}
+.d-boutons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn-doux{background:var(--card);color:var(--sepia);border:2.5px solid rgba(200,146,42,.55);box-shadow:none}
+.btn-doux:hover{background:#fffdf7;border-color:var(--gold)}
+.etapes{width:100%;max-width:520px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.etapes li{background:var(--card);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;
+  padding:10px 14px;font-size:1.08rem;line-height:1.5}
+.etapes li.etape-fin{border-left-color:var(--green);font-weight:700;color:var(--green)}
+.opt.proposee{border-color:var(--gold)}
+/* le support de la partie (16 novembre) : un horaire, un agenda, un plan */
+.support{margin:4px -10px 16px;overflow-x:auto}
+.support-titre{font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;color:var(--sepia);font-size:1.02rem;margin-bottom:8px}
+.support-table{border-collapse:collapse;margin:0 auto;font-size:.92rem;font-variant-numeric:tabular-nums;background:#fffdf7}
+.support-table th,.support-table td{border:1px solid rgba(92,61,30,.25);padding:5px 6px;text-align:center}
+@media (max-width:420px){.support-table{font-size:.85rem}.support-table th,.support-table td{padding:4px 4px}}
+.support-table tr:first-child th{background:rgba(200,146,42,.14);color:var(--sepia)}
+.support-table th{font-weight:700;text-align:left;color:#3a2a16}
+.support-note{font-size:.9rem;color:var(--sepia);opacity:.85;margin-top:8px}
+.support-dessin svg{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+/* un petit article ou une petite histoire (19 novembre) */
+.support-article{text-align:left;background:#fffdf7;border:1px solid rgba(92,61,30,.2);border-radius:12px;padding:16px 18px}
+.art-rub{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sepia);opacity:.75}
+.support-article h3{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.3rem;line-height:1.25;color:var(--sepia);margin:4px 0 10px}
+.art-texte{font-size:1.1rem;line-height:1.65;color:#1c1208}
+.art-lieu{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+/* un ticket de caisse (Le ticket qui cloche, 19 novembre) */
+.ticket{position:relative;max-width:330px;margin:0 auto;text-align:left;font-family:'Atkinson Hyperlegible Mono','Courier New',monospace;
+  font-size:1rem;line-height:1.4;background:#fffdf7;border:1px solid rgba(92,61,30,.35);border-top:3px dotted rgba(92,61,30,.45);
+  border-bottom:3px dotted rgba(92,61,30,.45);padding:16px 16px 12px;color:#1c1208}
+.ticket-bq{text-align:center;font-weight:700;text-transform:uppercase}
+.ticket-ad{text-align:center;font-size:.9rem;opacity:.8}
+.ticket-lignes{width:100%;border-collapse:collapse;margin-top:10px;border-top:1px dashed rgba(92,61,30,.5)}
+.ticket-lignes td{padding:4px 0;vertical-align:top}
+.ticket-lignes td.p{text-align:right;white-space:nowrap;padding-left:10px}
+.ticket-lignes tr.tot td{border-top:1px dashed rgba(92,61,30,.5);font-weight:700;padding-top:6px}
+.ticket-merci{text-align:center;font-size:.9rem;opacity:.8;margin-top:8px}
+/* une page de petites annonces (Les petites annonces, 19 novembre) */
+.support-journal{text-align:left;background:#fffdf7;border-top:3px solid rgba(92,61,30,.55);border-bottom:3px solid rgba(92,61,30,.55);padding:8px 14px 10px}
+.journal-bandeau{text-align:center;font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sepia);margin-bottom:4px}
+.annonce{font-size:1.02rem;line-height:1.45;padding:7px 0;border-bottom:1px dotted rgba(92,61,30,.35)}
+.annonce:last-child{border-bottom:none}
+.annonce b{text-transform:uppercase}
+.annonce-n{display:inline-block;min-width:1.6em;font-weight:700}
+
+/* cartes à raconter ou à discuter (16 novembre) */
+.carte-texte{font-size:clamp(1.35rem,3.4vw,1.8rem)}
+.relance{margin-top:14px;font-size:1rem;color:var(--sepia);opacity:.85;font-style:italic}
+@media print{
+  #feuille .f-cartes{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  #feuille .f-carte{border:.5mm solid #000;border-radius:3mm;padding:5mm 4mm;min-height:42mm;display:flex;align-items:center;
+    justify-content:center;text-align:center;font-size:15pt;line-height:1.3;break-inside:avoid}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Game",
+ "name": "On en parle",
+ "description": "Une situation de tous les jours, ou deux façons de vivre à comparer : chacun dit ce qu'il ferait, ce qu'il préfère, et pourquoi. Pour discuter en famille ou en groupe. Gratuit, sans inscription, et les cartes à imprimer.",
+ "url": "https://jardinsdecelestine.com/jeu_on_en_parle",
+ "inLanguage": "fr",
+ "isAccessibleForFree": true,
+ "genre": "Jeu de conversation",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Les Jardins de Célestine",
+  "url": "https://jardinsdecelestine.com"
+ }
+}
+</script>
+
+<style id="feuille-papier">
+/* « Imprimer cette partie » : la feuille est construite à la demande par
+   imprimerPartie(), cachée à l'écran, et seule visible à l'impression
+   quand la page porte la classe .imprime (posée par le bouton). */
+#feuille{display:none}
+.imp-btn{font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer}
+@media print{
+  @page{size:A4 portrait;margin:11mm 14mm}
+  body.imprime{background:#fff!important;color:#000!important;padding:0!important;
+    margin:0!important;min-height:0!important;display:block!important}
+  body.imprime>*:not(#feuille){display:none!important}
+  body.imprime #feuille{display:block}
+  #feuille{font-family:'Atkinson Hyperlegible','Nunito',Arial,sans-serif;color:#000;
+    font-size:15pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #feuille .f-page{break-after:page;page-break-after:always}
+  #feuille .f-page:last-child{break-after:auto;page-break-after:auto}
+  #feuille .f-entete{display:flex;align-items:center;gap:3mm;
+    border-bottom:.3mm solid #999;padding-bottom:2mm;margin:0 0 4mm}
+  #feuille .f-entete img{width:13mm;height:13mm;display:block}
+  #feuille .f-marque{font-size:16pt;font-weight:700;line-height:1.1}
+  #feuille .f-titre{font-size:24pt;font-weight:700;margin:0 0 2mm;line-height:1.15}
+  #feuille .f-consigne{font-size:15pt;margin:0 0 6mm}
+  #feuille .f-pied{border-top:.3mm solid #999;padding-top:2mm;margin:4mm 0 0;line-height:1.3}
+  #feuille .f-pied .f-site{font-size:12pt;font-weight:700;margin:0}
+  #feuille .f-pied .f-jeu{font-size:10.5pt;color:#333;margin:0}
+  /* blocs communs aux jeux en séries */
+  #feuille .f-num{font-size:15pt;font-weight:700}
+  #feuille .f-mot{border:.5mm solid #000;border-radius:3mm;padding:3mm 1mm;
+    text-align:center;font-size:17pt;font-weight:700;min-height:17mm;display:flex;
+    align-items:center;justify-content:center;white-space:normal;line-height:1.15}
+  #feuille .f-mot.f-long{font-size:15pt}
+  #feuille .f-boites{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));
+    gap:3.5mm;margin:0 0 7mm}
+  #feuille .f-rep{list-style:none;padding:0;margin:0}
+  #feuille .f-rep li{font-size:15pt;margin:0 0 5mm}
+  #feuille .f-lignes{list-style:none;padding:0;margin:0}
+  #feuille .f-lignes li{display:flex;align-items:flex-end;gap:3mm;height:14mm;
+    font-size:15pt;font-weight:700}
+  #feuille .f-lignes li::after{content:'';flex:1;border-bottom:.4mm solid #000;margin-bottom:1.6mm}
+  #feuille .f-bloc{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+
+<style id="feuille-papier-qcm">
+@media print{
+  #feuille .f-qcm{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));column-gap:9mm;row-gap:4.5mm}
+  #feuille .f-q{display:flex;align-items:center;gap:3mm;flex-wrap:wrap;break-inside:avoid}
+  #feuille .f-q .f-num{min-width:9mm}
+  #feuille .f-q .f-enonce{flex:1;font-size:16pt;font-weight:700}
+  #feuille .f-q.f-large .f-enonce{flex:1 1 calc(100% - 13mm);font-weight:400}
+  #feuille .f-q.f-large .f-choix{margin-left:12mm}
+  #feuille .f-choix{display:flex;gap:2.5mm}
+  #feuille .f-choix span{border:.4mm solid #000;border-radius:2mm;padding:1mm 2.5mm;min-width:11mm;
+    text-align:center;font-weight:700;font-size:15pt;white-space:nowrap}
+  #feuille .f-q.f-sol .f-enonce{font-weight:400}
+  #feuille .f-q.f-sol strong{font-weight:700;text-decoration:underline;text-underline-offset:1mm}
+}
+</style>
+
+<style id="feuille-papier-calcul">
+/* des énoncés de deux ou trois lignes : un peu plus serrés que ceux de Rendre la monnaie,
+   pour que six questions tiennent sur une page */
+@media print{
+  #feuille .f-qcm{row-gap:3.5mm}
+  #feuille .f-q.f-large .f-enonce{font-size:14pt;line-height:1.3}
+  #feuille .f-choix span{font-size:14pt}
+  #feuille .f-q.f-sol .f-enonce{font-size:13pt;line-height:1.3}
+  #feuille .f-support{margin:0 0 4mm;break-inside:avoid}
+  #feuille .f-support ~ .f-qcm{row-gap:2.5mm}
+  #feuille .f-support ~ .f-qcm .f-q.f-large .f-enonce{font-size:12.5pt;line-height:1.25}
+  #feuille .f-support ~ .f-qcm .f-choix span{font-size:12.5pt;padding:.6mm 2mm}
+  #feuille .support-titre{font-size:13pt;font-weight:700;margin:0 0 2mm}
+  #feuille .support-table{border-collapse:collapse;font-size:11pt}
+  #feuille .support-table th,#feuille .support-table td{border:.3mm solid #555;padding:.6mm 2.5mm;text-align:center}
+  #feuille .support-table th{text-align:left}
+  #feuille .support-note{font-size:11pt;margin:1.5mm 0 0}
+  #feuille .support-dessin svg{width:100mm;height:auto}
+  /* un petit article ou une petite histoire, en colonnes comme dans un journal (19 novembre) */
+  #feuille .support-article{border-top:.6mm solid #555;padding-top:2mm}
+  #feuille .art-rub{font-size:9.5pt;letter-spacing:.12em;text-transform:uppercase;color:#555;margin:0}
+  #feuille .support-article h3{font-size:19pt;line-height:1.1;margin:.5mm 0 2mm}
+  #feuille .art-texte{columns:2;column-gap:7mm;column-rule:.25mm solid #999;font-size:12pt;line-height:1.38;
+    text-align:justify;hyphens:auto;margin:0}
+  #feuille .art-lieu{text-transform:uppercase;letter-spacing:.04em}
+  #feuille .f-tickets{display:grid;grid-template-columns:1fr 1fr;gap:9mm 9mm;margin-top:4mm}
+  #feuille .ticket{position:relative;font-family:'Atkinson Hyperlegible Mono','Courier New',monospace;font-size:12pt;line-height:1.35;
+    border:.35mm solid #777;border-top:1.2mm dotted #777;border-bottom:1.2mm dotted #777;padding:6mm 5mm 4mm;break-inside:avoid}
+  #feuille .ticket-lettre{position:absolute;top:-5mm;left:-4mm;width:10mm;height:10mm;border-radius:50%;background:#fff;border:.4mm solid #555;
+    font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;font-size:13pt;display:flex;align-items:center;justify-content:center}
+  #feuille .ticket-bq{text-align:center;font-weight:700;text-transform:uppercase;margin:0}
+  #feuille .ticket-ad{text-align:center;font-size:10.5pt;margin:0}
+  #feuille .ticket-lignes{width:100%;border-collapse:collapse;margin-top:3mm;border-top:.3mm dashed #777}
+  #feuille .ticket-lignes td{padding:1.2mm 0;vertical-align:top}
+  #feuille .ticket-lignes td.p{text-align:right;white-space:nowrap;padding-left:3mm}
+  #feuille .ticket-lignes tr.tot td{border-top:.3mm dashed #777;font-weight:700;padding-top:2mm}
+  #feuille .ticket-merci{text-align:center;font-size:10pt;margin:2.5mm 0 0}
+  #feuille .support-journal{border-top:.6mm solid #555;border-bottom:.6mm solid #555;padding:2mm 0 3mm;columns:2;column-gap:8mm;column-rule:.25mm solid #999}
+  #feuille .journal-bandeau{column-span:all;text-align:center;font-size:14pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 2mm}
+  #feuille .annonce{break-inside:avoid;font-size:12.5pt;line-height:1.35;padding:2mm 0 2.4mm;border-bottom:.25mm dotted #999;margin:0}
+  #feuille .annonce b{text-transform:uppercase}
+  #feuille .annonce-n{display:inline-block;min-width:7mm;font-weight:700}
+  #feuille .f-demandes{display:flex;flex-direction:column;gap:5mm;margin-top:6mm}
+  #feuille .f-demande{display:flex;justify-content:space-between;align-items:flex-end;gap:5mm;font-size:13.5pt;line-height:1.35}
+  #feuille .f-demande .f-case{white-space:nowrap}
+  #feuille .f-demande .f-case span{display:inline-block;width:13mm;border-bottom:.4mm dotted #333;margin-left:2mm}
+}
+</style>
+</head>
+<body>
+
+<a class="jdc-retour" href="jeux.html">← Retour aux jeux</a>
+<header>
+  <h1>On en <em>parle</em></h1>
+  <p>Une carte, et on en parle</p>
+  <div class="divider"></div>
+</header>
+
+<main>
+
+<section class="ecran" id="accueil">
+  <p class="chapo">Une carte, une situation de tous les jours : chacun dit ce qu'il ferait, ou ce qu'il préfère. Il n'y a pas de bonne réponse.</p>
+  <h2>Choisissez un thème</h2>
+  <div class="opt-group">
+    <div class="btn-row" id="niveaux">
+      <div class="lvl-card active" data-n="feriez"
+           tabindex="0" role="button">
+        <span class="lvl-ico">💭</span>
+        <span class="lvl-name">Que feriez-vous ?</span>
+        <span class="lvl-ops">des situations du quotidien</span>
+      </div>
+      <div class="lvl-card" data-n="preferez"
+           tabindex="0" role="button">
+        <span class="lvl-ico">⚖️</span>
+        <span class="lvl-name">Le marché ou le supermarché ?</span>
+        <span class="lvl-ops">deux façons de vivre</span>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="btn-start" id="bJouer">▶ Commencer</button>
+  <button type="button" class="discret" id="bRegles">Comment s'en servir</button>
+</section>
+
+<section class="ecran" id="jeu" hidden>
+  <div class="plateau">
+    <p class="contexte" id="carteTheme"></p>
+    <p class="question carte-texte" id="carte"></p>
+    <p class="relance" id="relance"></p>
+  </div>
+  <div class="suite">
+    <button type="button" class="btn" id="bAutre">Une autre carte</button>
+    <span class="ou">ou</span>
+    <button type="button" class="discret" id="bAccueil1">↩ Revenir au début</button>
+    <button type="button" class="discret" onclick="imprimerPartie()"><span aria-hidden="true">🖨</span> Imprimer des cartes</button>
+  </div>
+</section>
+
+<section class="ecran" id="regles" hidden>
+  <h2>Comment s'en servir</h2>
+  <ul>
+    <li><b>Une carte à la fois.</b> On la lit, chacun dit ce qu'il en pense, et on passe à une autre quand on veut.</li>
+    <li><b>Il n'y a pas de bonne réponse.</b> Ce qui compte, c'est ce que chacun raconte.</li>
+    <li><b>En famille ou en groupe.</b> Les cartes s'impriment, huit par page, pour les passer de main en main.</li>
+  </ul>
+  <p class="avert">Ce n'est pas un soin et ça ne remplace rien. C'est une activité de loisir. Cette page ne demande aucune information personnelle. Seul un signal anonyme, quel jeu a été joué, est compté, jamais le résultat.</p>
+  <div class="bas">
+    <button type="button" class="btn-start" id="bAccueil2">↩ Revenir au début</button>
+  </div>
+</section>
+
+</main>
+
+
+<details class="jdc-apropos">
+<summary>À propos de ce jeu</summary>
+<div class="corps">
+<p><strong>On en parle</strong> · Des cartes à discuter, en famille ou en groupe : « Que feriez-vous ? », des situations de tous les jours, et « Le marché ou le supermarché ? », deux façons de vivre à comparer. Il n’y a pas de bonne réponse : chacun dit ce qu’il pense.</p>
+<h2>Ce que ce jeu n'est pas</h2>
+<p>Il n'y a ni compte à créer, ni adresse à donner, ni application à installer, ni publicité, ni chronomètre. Rien ne se compte et rien ne se ferme : on peut recommencer autant de fois qu'on veut. Ce jeu est une activité de loisir. Ce n'est ni un dispositif médical, ni un test, ni une évaluation, et il ne remplace aucun accompagnement.</p>
+<h2>Qui le propose</h2>
+<p>Les Jardins de Célestine, un projet d’habitat partagé pour personnes atteintes de maladies neurodégénératives, mettent leurs jeux à disposition gratuitement. Le site ne vend rien. <a href="projet.html">Découvrir le projet</a> · <a href="jeux.html">Voir tous les jeux</a>.</p>
+</div>
+</details>
+<footer class="jdc-legal">
+  <a href="mentions-legales.html">Mentions légales</a>
+  <span aria-hidden="true"> · </span>
+  <span>Les jeux sont des activités de loisir, sans valeur médicale.</span>
+  <span aria-hidden="true"> · </span>
+  <a href="signaler.html?jeu=On%20en%20parle&amp;p=jeu_on_en_parle" target="_blank" rel="noopener">Signaler un problème</a>
+</footer>
+<script>/* Sortie datée (programme du 13 décembre 2026) : avant le 2027-07-18, ce jeu n’est pas encore ouvert.
+   Pour l’essayer avant : ?apercu=1 dans l’adresse. */
+(function () {
+  var m = /[?&]date=(\d{4})-(\d{2})-(\d{2})/.exec(location.search), auj = m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date();
+  if (auj >= new Date(2027, 6, 18) || /[?&]apercu=1/.test(location.search)) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    var main = document.querySelector('main'); if (!main) return;
+    main.innerHTML = '<section class="ecran" style="text-align:center;padding:30px 10px"><h2 style="font-family:Atkinson Hyperlegible,sans-serif;color:#5c3d1e;margin-bottom:14px">Ce jeu arrive bientôt</h2>'
+      + '<p style="font-size:1.1rem;line-height:1.6">Il sera ouvert le dimanche 18 juillet 2027.</p>'
+      + '<p style="margin-top:18px"><a href="espace-jeux/" style="color:#2d6a4f;font-weight:700">Voir les jeux déjà ouverts</a></p></section>';
+  });
+})();
+</script>
+<script src="jdc-parcours.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  /* On en parle (trame du 16 novembre 2026, complétée le 13 décembre 2026) :
+     « Que feriez-vous ? » et « Le marché ou le supermarché ? » réunis en un seul jeu,
+     deux thèmes, la même façon de jouer : une carte, on en parle, une autre carte.
+     Pas de bonne réponse, pas de fin imposée (règle des cartes) ; la partie compte pour
+     la mesure quand on a tiré cinq cartes. Situations douces, rien d’inquiétant, jamais
+     de politique, rien sur la maladie ni les soins.
+     Pas deux fois la même carte avant d’avoir fait le tour (Flo, 13 décembre 2026) : les cartes
+     déjà tirées sur cet appareil sont notées (une empreinte, rien d’autre) et passent en dernier. */
+  var THEMES = {
+    feriez: { nom: 'Que feriez-vous ?', relance: 'Et vous, que feriez-vous ?', cartes: [
+      'Au marché, la marchande vous rend trop de monnaie.',
+      'Il pleut le jour du pique-nique prévu avec les petits-enfants.',
+      'Le voisin part en vacances et vous demande d’arroser ses plantes.',
+      'Vous trouvez un portefeuille sur un banc, avec des papiers dedans.',
+      'Un ami vous offre un pull qui ne vous plaît pas du tout.',
+      'Vous avez invité six personnes, et il manque deux chaises.',
+      'Le gâteau a un peu brûlé, et les invités arrivent dans une heure.',
+      'Le ballon d’un enfant du quartier atterrit dans votre jardin.',
+      'Vous recevez deux invitations pour le même dimanche.',
+      'La boulangerie est fermée le jour où vous recevez du monde.',
+      'Un voisin nouvellement arrivé ne connaît personne dans le quartier.',
+      'Votre petit-fils vous demande de lui apprendre votre recette préférée.',
+      'Le facteur dépose chez vous un colis adressé au voisin d’en face.',
+      'Au restaurant, on vous apporte un plat que vous n’avez pas commandé.',
+      'Un chat que vous ne connaissez pas s’installe chaque jour sur votre balcon.',
+      'Il reste une part de tarte, et vous êtes trois à en avoir envie.',
+      'Vous gagnez un panier garni à la tombola de la fête du village.',
+      'Une amie vous demande votre avis sur sa nouvelle coiffure, qui ne lui va pas.',
+      'Votre voisine vous offre plus de courgettes de son potager que vous ne pourrez en manger.',
+      'Le car est en retard, et il fait froid à l’arrêt.',
+      'On vous propose de chanter une chanson au repas de famille.',
+      'Vous retrouvez au grenier une boîte de vieilles lettres.',
+      'Un enfant vous demande comment on faisait avant la télévision.',
+      'Vous avez une journée entière de libre, sans rien de prévu.',
+      'La radio annonce de la neige pour demain matin.',
+      'Une file d’attente se forme à la boulangerie, et une dame âgée est debout derrière vous.',
+      'On vous offre un billet pour un voyage, où vous voulez.',
+      'Un voisin fait du bruit tard le soir pour la troisième fois de la semaine.',
+      'Vous recevez une carte postale d’un ami perdu de vue depuis trente ans.',
+      'Vous trouvez une pièce de monnaie ancienne en bêchant le jardin.',
+      'Au marché, un commerçant vous propose de goûter un fromage que vous ne connaissez pas.',
+      'Il y a un orage, et l’électricité est coupée pour la soirée.',
+      'Une amie vous propose de vous apprendre à tricoter, ou à jouer aux échecs.',
+      'Les petits-enfants arrivent pour la journée, et il pleut à verse.',
+      'Vous voyez un oiseau tombé du nid sur le trottoir.',
+      'On vous demande d’être le parrain ou la marraine d’un enfant.',
+      'Un ami arrive à votre anniversaire avec un cadeau en double : vous avez déjà le même.',
+      'Le repas est prêt, et un invité téléphone pour dire qu’il aura une heure de retard.',
+      'Un vendeur sonne à la porte pour vous proposer un calendrier.',
+      'On vous propose de planter un arbre dans la cour de l’école du village.',
+      'Vous retrouvez au fond d’un tiroir une recette écrite par votre grand-mère.',
+      'La télévision tombe en panne le soir de votre émission préférée.',
+      'Le voisin vous demande de lui prêter votre échelle pour la troisième fois.',
+      'Vous avez trop de pommes dans votre jardin cet automne.',
+      'Un touriste perdu vous demande son chemin dans une langue que vous ne parlez pas.',
+      'Vous recevez en cadeau un livre que vous avez déjà lu.',
+      'On vous propose de raconter vos souvenirs d’école à une classe d’enfants.',
+      'À la fête du village, on cherche quelqu’un pour tenir la buvette.',
+      'Le jardin de la maison voisine est laissé à l’abandon depuis des mois.',
+      'Un enfant vous demande ce que vous vouliez faire comme métier quand vous étiez petit.'
+    ] },
+    preferez: { nom: 'Le marché ou le supermarché ?', relance: 'Qu’est-ce que vous préférez, et pourquoi ?', cartes: [
+      'Le marché ou le supermarché ?', 'La ville ou la campagne ?', 'Le train ou la voiture ?', 'La mer ou la montagne ?',
+      'Le café ou le thé ?', 'Une lettre ou un coup de téléphone ?', 'Le potager ou le jardin de fleurs ?',
+      'Le cinéma ou la télévision ?', 'Le matin ou le soir ?', 'L’été ou l’hiver ?',
+      'Les vacances au même endroit chaque année, ou un endroit nouveau à chaque fois ?',
+      'Le repas de famille à la maison, ou au restaurant ?',
+      'Le printemps ou l’automne ?', 'Le chien ou le chat ?', 'Le salé ou le sucré ?', 'Le pain frais ou la biscotte ?',
+      'La soupe ou la salade ?', 'Les cartes ou les dominos ?', 'Les mots croisés ou les mots mêlés ?',
+      'Le vélo ou la marche à pied ?', 'La radio ou la télévision ?', 'Le bal ou le concert ?',
+      'Un livre ou un film ?', 'La pêche ou la promenade en forêt ?', 'Le jardin ou le balcon fleuri ?',
+      'La fête de famille ou le repas entre amis ?', 'Le gâteau au chocolat ou la tarte aux pommes ?',
+      'Les crêpes ou les gaufres ?', 'Le fromage ou le dessert ?', 'Le café du matin à la maison, ou au comptoir ?',
+      'La plage ou la piscine ?', 'Le camping ou l’hôtel ?', 'Le bateau ou l’avion ?',
+      'Les chansons d’autrefois ou celles d’aujourd’hui ?', 'Le journal en papier ou les nouvelles à la radio ?',
+      'Un dimanche tranquille ou un dimanche bien rempli ?', 'Le marché du samedi ou la brocante du dimanche ?',
+      'Ranger tout de suite ou ranger plus tard ?', 'Se lever tôt ou se coucher tard ?',
+      'Cuisiner pour les autres ou se faire servir ?', 'Les photos dans un album ou dans un cadre ?',
+      'Une grande maison ou un petit appartement en ville ?', 'La neige ou le soleil ?',
+      'Les fêtes de Noël ou les fêtes de l’été ?', 'Le jardin à la française ou le jardin sauvage ?',
+      'Écrire une carte ou envoyer une photo ?', 'Le feu de cheminée ou le radiateur ?',
+      'Les fleurs coupées ou les plantes en pot ?', 'Le goûter ou l’apéritif ?', 'Le silence ou un fond de musique ?'
+    ] }
+  };
+  function hasard(n) { return Math.floor(Math.random() * n); }
+  function melange(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = hasard(i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function fr(s) { return String(s).replace(/ ([?!:;])/g, '\u00A0$1'); }
+  var VU_CLE = 'jdc-vu-onenparle';
+  function empreinte(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return (h >>> 0).toString(36); }
+  function vusLire() { try { return JSON.parse(localStorage.getItem(VU_CLE) || '{}') || {}; } catch (e) { return {}; } }
+  function vusEcrire(v) { try { localStorage.setItem(VU_CLE, JSON.stringify(v)); } catch (e) {} }
+
+  var ecrans = { accueil: document.getElementById('accueil'), jeu: document.getElementById('jeu'), regles: document.getElementById('regles') };
+  function montrer(nom) { Object.keys(ecrans).forEach(function (k) { ecrans[k].hidden = (k !== nom); }); window.scrollTo(0, 0); }
+  var theme = 'feriez', paquet = [], pose = 0, tirees = 0, compte = false;
+  var elT = document.getElementById('carteTheme'), elC = document.getElementById('carte'), elR = document.getElementById('relance');
+  /* les cartes pas encore tirées sur cet appareil d’abord, mélangées ; les autres ensuite */
+  function brasser() {
+    var v = vusLire(), toutes = THEMES[theme].cartes;
+    var neuves = toutes.filter(function (c) { return !v[empreinte(c)]; });
+    if (!neuves.length) { toutes.forEach(function (c) { delete v[empreinte(c)]; }); vusEcrire(v); neuves = toutes; }
+    paquet = melange(neuves).concat(melange(toutes.filter(function (c) { return neuves.indexOf(c) < 0; })));
+    pose = 0;
+  }
+  function tirer() {
+    if (pose >= paquet.length) brasser();          // le paquet repart, sans rien annoncer
+    var c = paquet[pose++], v = vusLire(); v[empreinte(c)] = 1; vusEcrire(v);
+    elT.textContent = THEMES[theme].nom;
+    elC.textContent = fr(c);
+    elR.textContent = fr(THEMES[theme].relance);
+    tirees++;
+    if (tirees === 5 && !compte && typeof JDC !== 'undefined') { compte = true; JDC.enregistrer('onenparle', 1, true, { variante: theme }); }
+  }
+  window.__carte = function () { return elC.textContent; };   // pour les essais
+  var bs = document.querySelectorAll('#niveaux .lvl-card');
+  Array.prototype.forEach.call(bs, function (b) {
+    function choisir() { Array.prototype.forEach.call(bs, function (o) { o.classList.remove('active'); }); b.classList.add('active'); theme = b.dataset.n; }
+    b.addEventListener('click', choisir);
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(); } });
+  });
+  document.getElementById('bJouer').addEventListener('click', function () { brasser(); tirees = 0; compte = false; tirer(); montrer('jeu'); });
+  document.getElementById('bAutre').addEventListener('click', tirer);
+  document.getElementById('bRegles').addEventListener('click', function () { montrer('regles'); });
+  document.getElementById('bAccueil1').addEventListener('click', function () { montrer('accueil'); });
+  document.getElementById('bAccueil2').addEventListener('click', function () { montrer('accueil'); });
+  /* « Imprimer des cartes » : huit cartes du thème sur une page, à lire et à passer de main en main */
+  window.imprimerPartie = function () {
+    if (!paquet.length) brasser();
+    var f = feuilleNeuve();
+    var p = feuilleOuvre('On en parle : ' + THEMES[theme].nom, 'Une carte à la fois : on la lit, et chacun dit ce qu’il en pense.', 'jeu_on_en_parle');
+    var g = feuilleEl('div', 'f-cartes');
+    var debut = Math.max(0, pose - 1);
+    for (var k = 0; k < 8; k++) g.appendChild(feuilleEl('div', 'f-carte', fr(paquet[(debut + k) % paquet.length])));
+    p.appendChild(g);
+    feuilleFerme(p); f.appendChild(p);
+    feuilleImprime('onenparle');
+  };
+})();
+
+
+/* Les confettis de la trame commune, couleurs de la charte. */
+function confetti(){
+  var colors = ['#c9963a','#2a5c3f','#6b4c2a','#ede5d0','#c8922a'];
+  for (var i = 0; i < 36; i++) {
+    var el = document.createElement('div');
+    el.className = 'cp';
+    el.style.cssText = 'left:' + (10 + Math.random() * 80) + '%;'
+      + 'background:' + colors[0 | Math.random() * colors.length] + ';'
+      + 'animation-delay:' + (Math.random() * 0.8) + 's;'
+      + 'animation-duration:' + (2 + Math.random() * 1.5) + 's;'
+      + 'width:' + (6 + Math.random() * 8) + 'px;height:' + (6 + Math.random() * 8) + 'px;'
+      + 'border-radius:' + (Math.random() > 0.5 ? '50%' : '2px') + ';';
+    document.body.appendChild(el);
+    (function (e) { setTimeout(function () { e.remove(); }, 4000); })(el);
+  }
+}
+</script>
+
+<div id="feuille" aria-hidden="true"></div>
+<script id="impression">
+
+function feuilleEl(tag, cls, txt){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+}
+function feuilleOuvre(titre, consigne, adresse){
+  var p = feuilleEl('section', 'f-page');
+  var e = feuilleEl('div', 'f-entete');
+  var im = document.createElement('img');
+  im.src = 'logo-fleur.png'; im.alt = ''; im.width = 96; im.height = 96;
+  e.appendChild(im);
+  e.appendChild(feuilleEl('span', 'f-marque', 'Les Jardins de Célestine'));
+  p.appendChild(e);
+  p.appendChild(feuilleEl('h1', 'f-titre', titre));
+  if (consigne) p.appendChild(feuilleEl('p', 'f-consigne', consigne));
+  p._adresse = adresse;
+  return p;
+}
+/* Le pied de la feuille (6 novembre 2026) : l'adresse du jeu, la newsletter, et un petit QR code
+   discret à côté de l'adresse du site, qui mène à l'accueil des jeux, sans aucun suivi. */
+var FEUILLE_QR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="QR code vers jardinsdecelestine.com/jeux"><path fill="#222" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h4v1h-4zM16 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h3v1h-3zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h3v1h-3zM17 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM18 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM12 7h2v1h-2zM15 7h4v1h-4zM20 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h3v1h-3zM19 8h7v1h-7zM28 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM13 9h6v1h-6zM22 9h7v1h-7zM0 10h1v1h-1zM3 10h10v1h-10zM15 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM3 11h3v1h-3zM8 11h2v1h-2zM12 11h1v1h-1zM14 11h2v1h-2zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM27 11h2v1h-2zM1 12h3v1h-3zM5 12h3v1h-3zM11 12h4v1h-4zM16 12h2v1h-2zM20 12h2v1h-2zM27 12h1v1h-1zM0 13h3v1h-3zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM15 13h2v1h-2zM18 13h1v1h-1zM22 13h7v1h-7zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h2v1h-2zM13 14h3v1h-3zM17 14h2v1h-2zM20 14h1v1h-1zM23 14h4v1h-4zM28 14h1v1h-1zM0 15h1v1h-1zM3 15h3v1h-3zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h2v1h-2zM20 15h2v1h-2zM23 15h1v1h-1zM27 15h2v1h-2zM1 16h1v1h-1zM6 16h2v1h-2zM9 16h1v1h-1zM11 16h3v1h-3zM17 16h5v1h-5zM23 16h1v1h-1zM27 16h1v1h-1zM0 17h3v1h-3zM8 17h1v1h-1zM10 17h9v1h-9zM21 17h5v1h-5zM27 17h2v1h-2zM3 18h1v1h-1zM5 18h5v1h-5zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h3v1h-3zM26 18h1v1h-1zM28 18h1v1h-1zM2 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h3v1h-3zM14 19h1v1h-1zM16 19h2v1h-2zM19 19h1v1h-1zM23 19h1v1h-1zM27 19h2v1h-2zM0 20h2v1h-2zM3 20h2v1h-2zM6 20h3v1h-3zM10 20h1v1h-1zM12 20h4v1h-4zM17 20h1v1h-1zM19 20h7v1h-7zM28 20h1v1h-1zM8 21h3v1h-3zM12 21h1v1h-1zM15 21h2v1h-2zM18 21h3v1h-3zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h7v1h-7zM8 22h3v1h-3zM12 22h4v1h-4zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h3v1h-3zM17 23h4v1h-4zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h3v1h-3zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h7v1h-7zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM10 25h2v1h-2zM13 25h3v1h-3zM17 25h2v1h-2zM20 25h2v1h-2zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM10 26h2v1h-2zM13 26h3v1h-3zM18 26h2v1h-2zM21 26h1v1h-1zM25 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h3v1h-3zM14 27h2v1h-2zM17 27h2v1h-2zM20 27h1v1h-1zM22 27h4v1h-4zM27 27h2v1h-2zM0 28h7v1h-7zM8 28h1v1h-1zM11 28h5v1h-5zM17 28h1v1h-1zM20 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg>';
+function feuilleFerme(p){
+  var pied = feuilleEl('div', 'f-pied');
+  /* une ligne de plus, mais un pied pas plus haut qu'avant : lettres un peu plus petites,
+     marges resserrées (aucune feuille ne doit gagner une page) */
+  pied.style.display = 'flex'; pied.style.alignItems = 'center'; pied.style.gap = '4mm';
+  pied.style.marginTop = '2mm'; pied.style.paddingTop = '1.5mm'; pied.style.lineHeight = '1.2';
+  var txt = feuilleEl('div', 'f-pied-txt');
+  txt.style.flex = '1 1 auto'; txt.style.minWidth = '0';
+  var l1 = feuilleEl('p', 'f-site', 'jardinsdecelestine.com · jardinsdecelestine@gmail.com');
+  var l2 = feuilleEl('p', 'f-jeu', 'Ce jeu est gratuit en ligne : jardinsdecelestine.com/' + p._adresse);
+  var l3 = feuilleEl('p', 'f-jeu', 'Un cahier de jeux dans votre boîte e-mail, avec la newsletter : inscription sur jardinsdecelestine.com');
+  l1.style.fontSize = '11pt'; l2.style.fontSize = '9.5pt'; l3.style.fontSize = '9.5pt';
+  txt.appendChild(l1); txt.appendChild(l2); txt.appendChild(l3);
+  pied.appendChild(txt);
+  var qr = feuilleEl('div', 'f-qr');
+  qr.style.flex = '0 0 12mm'; qr.style.width = '12mm'; qr.style.height = '12mm';
+  qr.innerHTML = FEUILLE_QR;
+  pied.appendChild(qr);
+  p.appendChild(pied);
+}
+function feuilleImprime(jeu){
+  /* compteur Google Analytics : un évènement par impression, nommé d'après le jeu
+     (JDC.mesure ne part pas avec ?sans-mesure=1) */
+  try { if (window.JDC && JDC.mesure) JDC.mesure('impression_' + jeu, {}); } catch (e) {}
+  document.body.classList.add('imprime');
+  var attente = [].slice.call(document.querySelectorAll('#feuille img')).filter(function(i){ return !i.complete; });
+  var lance = false;
+  function go(){ if (lance) return; lance = true; window.print(); }
+  function fin(){ if (--n <= 0) go(); }
+  var n = attente.length;
+  if (!n) return go();
+  attente.forEach(function(i){ i.addEventListener('load', fin); i.addEventListener('error', fin); });
+  setTimeout(go, 5000);
+}
+window.addEventListener('afterprint', function(){
+  document.body.classList.remove('imprime');
+});
+function feuilleNeuve(){
+  var f = document.getElementById('feuille');
+  /* la feuille doit être un enfant direct de <body> (une balise restée
+     ouverte dans la page peut l'avoir rangée dans un bloc caché) */
+  if (f.parentNode !== document.body) document.body.appendChild(f);
+  f.textContent = '';
+  return f;
+}
+function feuilleCap(m){ return m.charAt(0).toUpperCase() + m.slice(1); }
+/* des cadres côte à côte, n par ligne */
+function feuilleBoites(textes, n){
+  var b = feuilleEl('div', 'f-boites');
+  b.style.setProperty('--n', n);
+  /* une seule taille de lettres par cadre : 15 pt dès qu'un texte est long */
+  var long = textes.some(function(t){ return t.length >= 10; });
+  textes.forEach(function(t){
+    b.appendChild(feuilleEl('span', 'f-mot' + (long ? ' f-long' : ''), t));
+  });
+  return b;
+}
+/* des lignes numérotées pour écrire */
+function feuilleLignes(nb){
+  var ol = feuilleEl('ol', 'f-lignes');
+  for (var i = 0; i < nb; i++) ol.appendChild(feuilleEl('li', null, (i + 1) + '.'));
+  return ol;
+}
+function feuilleReponses(lignes){
+  var ol = feuilleEl('ol', 'f-rep');
+  lignes.forEach(function(t){ ol.appendChild(feuilleEl('li', null, t)); });
+  return ol;
+}
+</script>
+</body>
+</html>

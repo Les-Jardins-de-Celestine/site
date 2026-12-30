@@ -131,6 +131,10 @@
      d'après jeux.html : ne pas la modifier à la main.                    */
   /* RUBRIQUES:DEBUT */
   var RUBRIQUE_DE = {
+    /* jeux de 2027 (ajoutés à la main le 13 décembre 2026, avant leur carte au catalogue) */
+    ticketcloche: 'attention', annonces: 'attention', histoire: 'langage', plan: 'reperes', carnetvie: 'souvenirs',
+    balance: 'nombres', semaine: 'reperes', horaire: 'reperes', bricolage: 'quotidien', volumes: 'nombres',
+    expressions: 'langage', menu: 'quotidien', prix: 'nombres', onenparle: 'souvenirs',
     apres: 'reperes',
     association: 'memoire',
     associations: 'langage',
@@ -274,7 +278,8 @@
      retrouver vos jeux. »). Nouvelle clé pour qu'il revienne chez ceux qui
      l'avaient fermé. Les pages qui ne sont pas des jeux (accueil, projet…)
      chargent aussi ce fichier : le bandeau y reste toujours en haut. */
-  var CLE_BANDEAU = 'jdc-bandeau-peau-neuve-2027';
+  /* la clé change le 1er janvier : ceux qui ont rangé le bandeau en décembre le revoient une fois, avec la nouvelle ligne */
+  var CLE_BANDEAU = new Date() >= new Date(2027, 0, 1) ? 'jdc-bandeau-2027-01' : 'jdc-bandeau-peau-neuve-2027';
   var RE_DEPART = /^\s*(▶\s*)?(Commencer|Jouer|C[’']est parti|Démarrer|Lancer|On commence|On y va)/i;
   var PAGES_LIBRES = { jeux: 1, carnet: 1 };   /* pas d'écran de départ : toujours en haut */
   /* les jeux dont l'adresse ne commence pas par « jeu_ » */
@@ -385,16 +390,25 @@
     d.setAttribute('role', 'region');
     d.setAttribute('aria-label', 'Nouvelles des Jardins');
     var p = document.createElement('p');
-    /* 1re ligne : la peau neuve de janvier (6 décembre 2026) */
-    var pn = document.createElement('span');
-    pn.className = 'jdc-peau-neuve';
-    var pns = document.createElement('strong');
-    pns.textContent = 'En janvier, le site fait peau neuve';
-    pn.appendChild(pns);
-    pn.appendChild(document.createTextNode('\u00A0: plus beau, et plus simple pour retrouver vos jeux.'));
-    p.appendChild(pn);
+    /* Le bandeau suit le calendrier tout seul (13 décembre 2026) : rien à redéposer.
+       Jusqu'au 31 décembre : « En janvier, le site fait peau neuve » ; du 1er au 31 janvier :
+       « Nouveau : l'espace jeux fait peau neuve » ; ensuite, la ligne disparaît.
+       La Récré : « Bientôt » jusqu'au 4 janvier, puis « Tous les quinze jours » dès le 5 janvier,
+       jour du n° 1. (La date est celle de l'appareil de la personne.) */
+    var auj = new Date();
+    function des(a, m, j) { return auj >= new Date(a, m - 1, j); }
+    if (!des(2027, 2, 1)) {
+      var pn = document.createElement('span');
+      pn.className = 'jdc-peau-neuve';
+      var pns = document.createElement('strong');
+      pns.textContent = des(2027, 1, 1) ? 'Nouveau' : 'En janvier, le site fait peau neuve';
+      pn.appendChild(pns);
+      pn.appendChild(document.createTextNode(des(2027, 1, 1) ? '\u00A0: l’espace jeux fait peau neuve, plus simple pour retrouver vos jeux.'
+                                                              : '\u00A0: plus beau, et plus simple pour retrouver vos jeux.'));
+      p.appendChild(pn);
+    }
     /* 2e ligne : La Récré */
-    p.appendChild(document.createTextNode('Bientôt aussi\u00A0: '));
+    p.appendChild(document.createTextNode(des(2027, 1, 5) ? 'Tous les quinze jours\u00A0: ' : 'Bientôt aussi\u00A0: '));
     var s = document.createElement('strong');
     s.textContent = 'La Récré des Jardins';
     p.appendChild(s);
@@ -459,9 +473,154 @@
     var el = bravo || fete;
     return el ? el.parentNode : null;
   }
+  /* ── L'écran de fin, le même habit partout (27 décembre 2026) ──
+     Décision de Flo : le motif de base est « cadre doré, Bravo ! brun, 🎉 au-dessus », avec « Bravo ! »
+     à 25 px et le 🎉 à 50 px. Le contenu des fins était déjà commun (trame du 16 septembre 2026) ; l'habillage,
+     lui, changeait d'un jeu à l'autre : trois modèles relevés le 27 décembre sur les 87 écrans de fin
+     (68 à cadre doré, 16 en vert sans cadre, 3 en brun sans cadre), avec un « Bravo ! » de 16 à 29 px.
+     Ce fichier pose donc le même habit sur l'écran de fin de chaque jeu, sans toucher aux pages :
+     · le cadre : fond crème, liseré doré, coins arrondis (ajouté là où il n'y en avait pas) ;
+     · le 🎉 seul sur sa ligne, au-dessus, à 50 px (sorti du titre quand il y était collé, ajouté s'il manquait) ;
+     · « Bravo ! » en brun, à 25 px, dans la police des jeux.
+     · les boutons, sur le modèle de Memory choisi par Flo le 27 décembre : toujours dans l'ordre
+       « rejouer » (ou le bouton propre au jeu : Un autre mot, Refaire l'enquête, Nouvelle grille…),
+       puis « Revenir au début », puis « Imprimer cette partie » ; le premier en doré plein, les autres en contour.
+       Chaque bouton garde son nom et ce qu'il fait ; il change seulement de place parmi les boutons et d'habit.
+     Posé dès l'ouverture de la page sur l'écran de fin encore caché, pour qu'il apparaisse déjà habillé,
+     puis revu à chaque fin de partie (certains jeux réécrivent leur titre). */
+  var RE_BRAVO = /^(🎉 ?)?Bravo ?!$/;
+  function texteDe(el) { return (el.textContent || '').replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function styleFin() {
+    if (document.getElementById('jdc-fin-style')) return;
+    var st = document.createElement('style');
+    st.id = 'jdc-fin-style';
+    st.textContent =
+      '.jdc-fin{background:#F7F3EA!important;border:2px solid #c8922a!important;border-radius:16px!important;' +
+        'text-align:center!important;box-sizing:border-box!important}' +
+      '.jdc-fin.jdc-fin-nu{padding:26px 20px 22px!important;margin:18px auto!important;max-width:34rem!important;' +
+        'width:auto!important;height:auto!important;min-height:0!important;box-shadow:0 4px 18px rgba(28,18,8,.13)!important}' +
+      '.jdc-fin .jdc-fin-fete{display:block!important;font-size:50px!important;line-height:1.1!important;' +
+        'margin:0 0 6px!important;padding:0!important;text-align:center!important}' +
+      '.jdc-fin .jdc-fin-titre{font-family:"Atkinson Hyperlegible","Nunito",sans-serif!important;font-size:25px!important;' +
+        'font-weight:700!important;line-height:1.2!important;color:#5c3d1e!important;margin:4px 0 8px!important;' +
+        'letter-spacing:normal!important;text-transform:none!important;text-align:center!important}' +
+      '.jdc-fin .jdc-b1,.jdc-fin .jdc-b2{box-sizing:border-box!important;width:auto!important;max-width:100%!important;' +
+        'min-width:0!important;margin:5px!important;line-height:1.25!important;white-space:normal!important;' +
+        'text-transform:none!important;text-decoration:none!important;background-image:none!important;cursor:pointer;' +
+        'vertical-align:middle!important;float:none!important}' +
+      '.jdc-fin .jdc-b1{background-color:#c9963a!important;color:#fff!important;border:0!important;border-radius:8px!important;' +
+        'padding:14px 28px!important;font-family:"Atkinson Hyperlegible","Nunito",sans-serif!important;font-size:16px!important;' +
+        'font-weight:400!important;letter-spacing:.8px!important;box-shadow:0 4px 12px rgba(201,150,58,.35)!important}' +
+      '.jdc-fin .jdc-b2{background-color:transparent!important;color:#6b4c2a!important;border:1px solid rgba(201,150,58,.5)!important;' +
+        'border-radius:6px!important;padding:10px 18px!important;font-family:"Nunito","Atkinson Hyperlegible",sans-serif!important;' +
+        'font-size:13.6px!important;font-weight:400!important;letter-spacing:normal!important;box-shadow:none!important}' +
+      '.jdc-fin .jdc-b1.jdc-bloc,.jdc-fin .jdc-b2.jdc-bloc{margin:6px auto!important}' +
+      '.jdc-fin .jdc-b1:hover,.jdc-fin .jdc-b1:focus-visible{background-color:#b8862f!important}' +
+      '.jdc-fin .jdc-b2:hover,.jdc-fin .jdc-b2:focus-visible{background-color:rgba(201,150,58,.12)!important}' +
+      '.jdc-fin .jdc-fin-rang{flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;' +
+        'align-items:stretch!important;gap:0!important;text-align:center!important}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  /* les boutons de l'écran de fin : même ordre, même habit */
+  function genreBouton(b) {
+    var t = texteDe(b);
+    if (/Imprimer/i.test(t)) return 2;
+    if (/Revenir au début|Retour/i.test(t)) return 1;
+    return 0;
+  }
+  function habillerBoutons(boite) {
+    var tous = boite.querySelectorAll('button, a'), bs = [], i;
+    for (i = 0; i < tous.length; i++) {
+      if (tous[i].closest('.jdc-aussi') || tous[i].closest('.jdc-recre')) continue;
+      bs.push(tous[i]);
+    }
+    if (!bs.length) return;
+    /* l'ordre voulu, sans changer l'ordre à l'intérieur d'un même genre */
+    var voulu = bs.map(function (b, k) { return { b: b, g: genreBouton(b), k: k }; })
+      .sort(function (x, y) { return (x.g - y.g) || (x.k - y.k); });
+    var dejaBon = voulu.every(function (x, k) { return x.b === bs[k]; });
+    if (!dejaBon) {
+      /* chaque bouton prend la place d'un autre bouton : rien d'autre ne bouge dans la page */
+      var marques = bs.map(function (b) { var m = document.createComment('jdc'); b.parentNode.insertBefore(m, b); return m; });
+      voulu.forEach(function (x, k) { marques[k].parentNode.insertBefore(x.b, marques[k]); });
+      marques.forEach(function (m) { m.parentNode.removeChild(m); });
+    }
+    voulu.forEach(function (x, k) {
+      x.b.classList.remove('jdc-b1', 'jdc-b2');
+      x.b.classList.add(k === 0 ? 'jdc-b1' : 'jdc-b2');
+      try {
+        var d = global.getComputedStyle(x.b).display;
+        if (d === 'block' || d === 'flex' || d === 'grid') x.b.classList.add('jdc-bloc');
+      } catch (e) {}
+      /* une rangée qui ne contient que des boutons : en ligne, centrée, comme sur Memory */
+      var par = x.b.parentNode;
+      if (par && par !== boite && par.classList && !par.classList.contains('jdc-fin-rang')) {
+        var pur = true;
+        for (var c = 0; c < par.children.length; c++) { if (!/^(BUTTON|A)$/.test(par.children[c].tagName)) { pur = false; break; } }
+        if (pur) par.classList.add('jdc-fin-rang');
+      }
+    });
+  }
+  function habiller(titre, boite) {
+    if (!boite || boite === document.body || boite === document.documentElement) return;
+    styleFin();
+    if (!boite.classList.contains('jdc-fin')) {
+      var c = global.getComputedStyle ? global.getComputedStyle(boite) : null;
+      var nu = !!c && (parseFloat(c.borderTopWidth) || 0) < 1;      /* pas de cadre à l'origine */
+      boite.classList.add('jdc-fin');
+      if (nu) boite.classList.add('jdc-fin-nu');
+    }
+    var fete = null, dedans = boite.getElementsByTagName('*');
+    for (var i = 0; i < dedans.length; i++) {
+      if (!dedans[i].children.length && texteDe(dedans[i]) === '🎉' && !dedans[i].closest('.jdc-aussi')) { fete = dedans[i]; break; }
+    }
+    if (titre) {
+      if (/^🎉/.test(texteDe(titre))) titre.textContent = 'Bravo\u00A0!';
+      titre.classList.add('jdc-fin-titre');
+      if (!fete) {
+        /* un autre émoji posé juste au-dessus du titre (une étoile, par exemple) devient le 🎉 de la trame */
+        var avant = titre.previousElementSibling;
+        if (avant && !avant.children.length && /^[^0-9A-Za-zÀ-ÿ\s]{1,4}$/.test(texteDe(avant))) {
+          avant.textContent = '🎉';
+          fete = avant;
+        } else {
+          fete = document.createElement('div');
+          fete.textContent = '🎉';
+          fete.setAttribute('aria-hidden', 'true');
+          titre.parentNode.insertBefore(fete, titre);
+        }
+      }
+    }
+    if (fete) fete.classList.add('jdc-fin-fete');
+    try { habillerBoutons(boite); } catch (e) {}
+  }
+  function titreDe(boite) {
+    var dedans = boite.getElementsByTagName('*');
+    for (var i = 0; i < dedans.length; i++) {
+      if (!dedans[i].children.length && dedans[i].parentNode === boite && RE_BRAVO.test(texteDe(dedans[i]))) return dedans[i];
+    }
+    return null;
+  }
+  /* à l'ouverture de la page : tous les « Bravo ! » déjà écrits, même cachés */
+  function habillerLesFins() {
+    try {
+      var tous = document.body ? document.body.getElementsByTagName('*') : [], trouves = [];
+      for (var i = 0; i < tous.length; i++) {
+        var el = tous[i];
+        if (el.children.length || (el.closest && el.closest('#feuille'))) continue;
+        if (RE_BRAVO.test(texteDe(el))) trouves.push(el);
+      }
+      trouves.forEach(function (el) { habiller(el, el.parentNode); });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', habillerLesFins);
+  else habillerLesFins();
+
   function poserInscription() {
     var boite = ecranDeFin();
-    if (!boite || boite.querySelector('.jdc-recre')) return !!boite;
+    if (!boite) return false;
+    try { habiller(titreDe(boite), boite); } catch (e) {}
+    if (boite.querySelector('.jdc-recre')) { try { poserSuggestions(boite); } catch (e) {} return true; }
     var p = document.createElement('p');
     p.className = 'jdc-recre';
     p.style.cssText = 'display:block;margin:16px auto 2px;max-width:30em;font-size:.92rem;line-height:1.45;' +
@@ -474,9 +633,149 @@
     a.style.cssText = 'color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px';
     p.appendChild(a);
     boite.appendChild(p);
+    try { poserSuggestions(boite); } catch (e) {}
     return true;
   }
+
+  /* ── Sous le « Bravo » : « Vous avez aimé ? Essayez aussi… » (27 décembre 2026) ──
+     Validé par Flo le 16 décembre 2026 : sous « Bravo », 2 ou 3 jeux de la même famille avec leur image,
+     comme les « produits associés » des sites marchands. La moitié des visiteurs venus de Google arrivent
+     directement sur un jeu : c'est leur porte vers un deuxième.
+     · Le catalogue (titres, familles, images, dates de sortie) est celui du nouvel espace jeux,
+       espace-jeux/jeux-espace.js, chargé seulement à la fin d'une partie. S'il n'est pas en ligne,
+       rien ne s'affiche et le jeu ne voit aucune différence.
+     · D'abord la même famille, et d'abord des jeux pas encore ouverts sur cet appareil (liste gardée
+       dans ce navigateur, rien ne part ailleurs). Jamais un jeu pas encore sorti, jamais un jeu sans image
+       (dans le catalogue, « sansImage » : à retirer quand l'image du jeu est déposée dans espace-jeux/img/).
+     · Posé une fois par partie, juste au-dessus de la ligne de La Récré. Absent à l'impression.
+     · GA4 : essayez_aussi_clic (page d'où l'on part, jeu choisi). */
+  var CLE_PAGES = 'jdc-pages-vues';
+  var partieNo = 0, dernierJeu = null, catalogueEspace = null, enAttente = [];
+  function pageIci() {
+    var m = /([^\/]+?)(\.html)?\/?$/.exec(location.pathname);
+    try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return m ? m[1] : ''; }
+  }
+  function pagesVues() {
+    try { var l = JSON.parse(localStorage.getItem(CLE_PAGES)); return Array.isArray(l) ? l : []; } catch (e) { return []; }
+  }
+  (function () {
+    try {
+      var ici = pageIci(), l = pagesVues(), i = l.indexOf(ici);
+      if (!ici) return;
+      if (i !== -1) l.splice(i, 1);
+      l.push(ici);
+      localStorage.setItem(CLE_PAGES, JSON.stringify(l.slice(-150)));
+    } catch (e) {}
+  })();
+  function avecCatalogue(suite) {
+    if (catalogueEspace) { suite(catalogueEspace); return; }
+    enAttente.push(suite);
+    if (enAttente.length > 1) return;
+    var fini = function () {
+      var d = global.JDC_BETA;
+      catalogueEspace = (d && Array.isArray(d.jeux)) ? d : { jeux: [], enquetes: [] };
+      enAttente.splice(0).forEach(function (f) { try { f(catalogueEspace); } catch (e) {} });
+    };
+    if (global.JDC_BETA) { fini(); return; }
+    var s = document.createElement('script');
+    s.src = '/espace-jeux/jeux-espace.js'; s.async = true; s.onload = fini; s.onerror = fini;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function melanger(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  /* la liste des jeux à proposer, dans l'ordre de préférence */
+  function candidats(cat, jeu) {
+    var ici = pageIci(), auj = new Date(), vues = pagesVues();
+    function sorti(j) { if (!j.sortie) return true; var p = j.sortie.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]) <= auj; }
+    function neufsDabord(l) {
+      return melanger(l.filter(function (j) { return vues.indexOf(j.id) === -1; }))
+        .concat(melanger(l.filter(function (j) { return vues.indexOf(j.id) !== -1; })));
+    }
+    var moi = null;
+    cat.jeux.forEach(function (j) { if (j.id === ici) moi = j; });
+    var enquete = /^jeu_enquete/.test(ici);
+    var fam = moi ? moi.fam : (enquete ? 'logique' : (RUBRIQUE_DE[jeu] || ''));
+    var jeux = cat.jeux.filter(function (j) { return j.id !== ici && sorti(j) && !j.sansImage; });
+    var memeFamille = jeux.filter(function (j) { return j.fam === fam; });
+    var lesAutres = jeux.filter(function (j) { return j.fam !== fam; });
+    var liste = [];
+    if (enquete) liste = neufsDabord((cat.enquetes || []).filter(function (j) { return j.id !== ici; }));
+    return liste.concat(neufsDabord(memeFamille), neufsDabord(lesAutres));
+  }
+  /* un jeu n'est proposé que si son image se charge, et, pour un jeu de 2027, si sa page est bien en ligne */
+  function verifier(j, oui, non) {
+    var img = new Image();
+    img.onload = function () {
+      if (!j.sortie) { oui(); return; }
+      if (!global.fetch) { non(); return; }
+      global.fetch('/' + j.id + '.html', { method: 'HEAD' }).then(function (x) { if (x.ok) oui(); else non(); }).catch(non);
+    };
+    img.onerror = non;
+    img.src = '/espace-jeux/img/' + j.id + '.jpg';
+  }
+  function poserSuggestions(boite) {
+    var deja = boite.querySelector('.jdc-aussi');
+    if (deja && deja.getAttribute('data-partie') === String(partieNo)) return;
+    if (deja) deja.parentNode.removeChild(deja);
+    if (!document.getElementById('jdc-aussi-style')) {
+      var st = document.createElement('style');
+      st.id = 'jdc-aussi-style';
+      st.textContent = '.jdc-aussi a:hover,.jdc-aussi a:focus-visible{border-color:#1F6B68!important;box-shadow:0 3px 12px rgba(58,42,18,.18)}' +
+        '@media print{.jdc-aussi{display:none!important}}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var bloc = document.createElement('div');
+    bloc.className = 'jdc-aussi';
+    bloc.setAttribute('data-partie', partieNo);
+    bloc.style.cssText = 'display:none;margin:22px auto 4px;width:100%;max-width:34em;box-sizing:border-box;text-align:center;' +
+      'white-space:normal;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none';
+    var ligne = boite.querySelector('.jdc-recre');
+    if (ligne && ligne.parentNode === boite) boite.insertBefore(bloc, ligne); else boite.appendChild(bloc);
+    var jeu = dernierJeu;
+    avecCatalogue(function (cat) {
+      var liste = candidats(cat, jeu), choisis = [], k = 0, essais = 0;
+      function suite() {
+        if (choisis.length === 3 || k >= liste.length || essais >= 14) { montrer(); return; }
+        var j = liste[k++]; essais++;
+        verifier(j, function () { choisis.push(j); suite(); }, suite);
+      }
+      function montrer() {
+        if (choisis.length < 2 || !bloc.parentNode) return;
+        var t = document.createElement('p');
+        t.style.cssText = 'margin:0 0 10px;font-size:1rem;font-weight:700;line-height:1.3;color:inherit';
+        t.textContent = 'Vous avez aimé\u00A0? Essayez aussi…';
+        bloc.appendChild(t);
+        var rang = document.createElement('div');
+        rang.style.cssText = 'display:flex;gap:10px;justify-content:center;align-items:stretch';
+        /* sur un écran de fin étroit, deux jeux plutôt que trois, pour que les titres restent lisibles */
+        bloc.style.display = 'block';
+        var nb = (bloc.clientWidth && bloc.clientWidth < 372) ? 2 : 3;
+        choisis.slice(0, nb).forEach(function (j) {
+          var a = document.createElement('a');
+          a.href = '/' + j.id + '.html';
+          a.style.cssText = 'flex:1 1 0;min-width:0;max-width:11.5em;display:flex;flex-direction:column;text-decoration:none;' +
+            'background:#fffaf2;color:#3a2a12;border:1px solid rgba(107,76,42,.32);border-radius:12px;overflow:hidden';
+          var im = document.createElement('img');
+          im.src = '/espace-jeux/img/' + j.id + '.jpg'; im.alt = ''; im.width = 640; im.height = 360;
+          im.style.cssText = 'display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover';
+          var n = document.createElement('span');
+          n.style.cssText = 'display:block;padding:8px 6px 10px;font-size:.9rem;font-weight:700;line-height:1.25;' +
+            'overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual';
+          n.textContent = j.titre;
+          a.appendChild(im); a.appendChild(n);
+          a.addEventListener('click', function () { mesure('essayez_aussi_clic', { depuis: pageIci(), vers: j.id }); });
+          rang.appendChild(a);
+        });
+        bloc.appendChild(rang);
+      }
+      suite();
+    });
+  }
   function apresPartie() {
+    partieNo++;
+    try { var deja = ecranDeFin(); if (deja) habiller(titreDe(deja), deja); else habillerLesFins(); } catch (e) {}
     [150, 700, 1800, 3500].forEach(function (ms) {
       setTimeout(function () { try { poserInscription(); } catch (e) {} }, ms);
     });
@@ -502,6 +801,7 @@
     ecrire(d);
     mesurerPartie(jeu, niveau || 1,
                   options.variante || options.theme || options.mode);
+    dernierJeu = jeu;
     apresPartie();
   }
 

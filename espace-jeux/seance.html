@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Ma séance (version d&#x27;essai)</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="espace.css">
+</head>
+<body>
+<a class="cache" href="#contenu">Aller au contenu</a>
+<div class="essai"><div class="conteneur"><span><b>Version d'essai</b> du nouvel espace jeux, avant son ouverture en janvier.</span><a href="../jeux.html">Retour au site actuel</a></div></div>
+<div class="confort"><div class="conteneur" role="group" aria-label="Confort de lecture">
+<button type="button" data-confort="contraste" aria-pressed="false">Contraste élevé</button>
+<button type="button" data-confort="moins" aria-label="Texte plus petit">A−</button>
+<button type="button" data-confort="plus" aria-label="Texte plus grand">A+</button>
+</div></div>
+<header class="entete"><div class="conteneur">
+<a class="marque" href="index.html"><img src="img/logo.png" alt="" width="50" height="53"><span><b>Les Jardins de Célestine</b><small>Les jeux</small></span></a>
+<nav class="menu" aria-label="Menu des jeux"><a href="index.html">À la une</a><a href="tous.html">Tous les jeux</a><a href="seance.html" aria-current="page">Ma séance</a><a href="recre.html">La Récré</a><a href="../projet.html">Le projet</a></nav>
+<form class="recherche" role="search" action="tous.html" method="get" id="form-cherche"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b4c2a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><label class="cache" for="cherche">Chercher un jeu</label><input id="cherche" name="q" type="search" placeholder="Chercher un jeu" autocomplete="off"></form>
+</div></header>
+<main id="contenu">
+<div class="conteneur seance-page" id="scene">
+<div id="vide" class="rien" hidden><h1 class="titre-serif" style="margin:0 0 10px;font-size:2.5rem">Votre séance est vide</h1>
+<p style="margin:0 0 18px">Ajoutez des jeux avec le bouton + sur chaque jeu, ou choisissez une séance toute prête.</p>
+<a class="btn btn-plein" href="index.html#t-prets">Voir les séances toutes prêtes</a></div>
+<div id="plein" hidden>
+<div class="seance-haut"><span class="etape" id="etape"></span>
+<div class="boutons" style="margin:0"><button type="button" class="btn btn-creux" id="plein-ecran"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span>Plein écran</span></button>
+<button type="button" class="btn btn-creux" id="retirer">Retirer ce jeu</button></div></div>
+<div class="scene"><img id="scene-img" src="" alt="">
+<div><h1 class="titre-serif" id="scene-titre"></h1><p id="scene-desc"></p>
+<a class="btn btn-plein" id="scene-lien" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Ouvrir le jeu</a></div></div>
+<div class="navigation"><button type="button" class="btn btn-creux" id="prec"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Jeu précédent</button>
+<button type="button" class="btn btn-creux" id="suiv">Jeu suivant<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<h2 class="cache">Les jeux de la séance</h2><div class="suite" id="suite"></div>
+</div></div>
+</main>
+<footer class="pied"><div class="conteneur">
+<span>© 2025-2026 · Les jeux des Jardins de Célestine</span>
+<a href="../projet.html">Le projet</a><a href="../contact.html">Contact</a><a href="../mentions-legales.html">Mentions légales</a><a href="../signaler.html">Signaler un problème</a>
+</div></footer>
+<div class="annonce" id="annonce" role="status" aria-live="polite"></div>
+<script src="jeux-espace.js"></script>
+<script src="espace.js"></script>
+</body>
+</html>

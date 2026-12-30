@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>(function(){var m=/[?&]sans-mesure=([01])(&|#|$)/.exec(location.search),k='jdc-sans-mesure',s=!!(m&&m[1]==='1');try{if(m)s?localStorage.setItem(k,'1'):localStorage.removeItem(k);else s=localStorage.getItem(k)==='1'}catch(e){}if(s)window['ga-disable-G-NT825E8XDT']=true})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NT825E8XDT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-NT825E8XDT");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Les petites annonces · jeu de lecture gratuit · Les Jardins de Célestine</title>
+<meta name="description" content="Une page de petites annonces du village : un vélo, un club, un chat perdu. Pour chaque demande, retrouvez l'annonce qui convient. Jeu de lecture gratuit, sans inscription, et la fiche à imprimer.">
+<link rel="canonical" href="https://jardinsdecelestine.com/jeu_petites_annonces">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parchment:#eee8d5; --sepia:#5c3d1e; --gold:#c8922a;
+  --green:#2d6a4f; --card:#f7f3ea; --shadow:rgba(28,18,8,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--parchment);
+  background-image:radial-gradient(ellipse at 20% 10%,rgba(200,146,42,.08) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 90%,rgba(45,106,79,.06) 0%,transparent 55%);
+  min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#1c1208}
+
+.jdc-retour{display:block;text-align:center;padding:16px 8px;font-size:.74rem;
+  color:var(--sepia);opacity:.55;text-decoration:none;letter-spacing:.1em;
+  text-transform:uppercase}
+.jdc-retour:hover{opacity:1}
+header{text-align:center;padding:18px 20px 12px;
+  border-bottom:1px solid rgba(200,146,42,.2)}
+header h1{font-family:'Atkinson Hyperlegible',sans-serif;
+  font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700;color:var(--sepia)}
+header h1 em{color:var(--gold);font-style:normal}
+header p{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sepia);opacity:.55;margin-top:3px}
+.divider{width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:7px auto 0}
+main{max-width:760px;margin:0 auto;padding:22px 16px 8px}
+
+/* !important : #accueil porte un display:flex posé par un sélecteur d'id,
+   qui l'emporterait sur .ecran[hidden]. Défaut déjà commis, plus jamais. */
+.ecran[hidden]{display:none !important}
+
+/* ══ Écran de départ : le motif des jeux du site, copié tel quel ══ */
+#accueil{display:flex;flex-direction:column;align-items:center;gap:24px;
+  text-align:center}
+#accueil h2{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.3rem;
+  font-weight:700;color:var(--sepia)}
+.chapo{max-width:540px;font-size:1.05rem;line-height:1.6;color:#3a2a16}
+.opt-group{display:flex;flex-direction:column;align-items:center;gap:10px;
+  width:100%;max-width:500px}
+.opt-label{font-size:.8rem;font-weight:700;color:var(--sepia);
+  letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+.lvl-card{display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:var(--card);border:2.5px solid rgba(200,146,42,.3);
+  border-radius:12px;padding:16px 20px;cursor:pointer;transition:all .2s;
+  box-shadow:0 2px 8px var(--shadow);min-width:130px;text-align:center}
+.lvl-card:hover{border-color:var(--gold)}
+.lvl-card.active{border-color:var(--gold);background:rgba(200,146,42,.07);
+  box-shadow:0 4px 16px rgba(200,146,42,.2)}
+.lvl-card:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.lvl-card .lvl-ico{font-size:1.8rem}
+.lvl-card .lvl-name{font-family:'Atkinson Hyperlegible',sans-serif;
+  font-size:.95rem;font-weight:700;color:var(--sepia)}
+.lvl-card .lvl-ops{font-size:.75rem;color:var(--sepia);opacity:.6;
+  margin-top:2px;max-width:108px;line-height:1.35}
+
+.ob{background:var(--card);border:2.5px solid rgba(200,146,42,.35);
+  border-radius:8px;padding:10px 20px;cursor:pointer;
+  font-family:'Atkinson Hyperlegible',sans-serif;font-size:1rem;
+  font-weight:700;color:var(--sepia);transition:all .2s;
+  box-shadow:0 2px 8px var(--shadow);min-height:44px}
+.ob:hover{border-color:var(--gold)}
+.ob.active{background:var(--gold);color:#fff;border-color:var(--gold);
+  box-shadow:0 4px 14px rgba(200,146,42,.4)}
+.ob:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+.btn-start{padding:14px 42px;background:var(--gold);color:#fff;border:none;
+  border-radius:8px;cursor:pointer;
+  font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.05rem;
+  font-weight:700;letter-spacing:.05em;min-height:48px;
+  box-shadow:0 5px 18px rgba(200,146,42,.4);
+  transition:background .2s,transform .15s}
+.btn-start:hover{background:#b07820;transform:translateY(-2px)}
+.btn-start:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.btn{display:inline-block;padding:11px 24px;background:var(--gold);color:#fff;
+  border:none;border-radius:8px;
+  font-family:'Atkinson Hyperlegible',sans-serif;font-size:.92rem;
+  font-weight:700;cursor:pointer;min-height:44px;
+  box-shadow:0 4px 14px rgba(200,146,42,.35)}
+.btn:hover{background:#b07820}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.discret{background:none;border:none;font-family:'Nunito',sans-serif;
+  font-size:.92rem;color:var(--green);cursor:pointer;text-decoration:underline;
+  padding:10px 12px;min-height:44px}
+
+/* ══ La question ══ */
+#jeu{display:flex;flex-direction:column;gap:20px;align-items:center}
+.plateau{width:100%;background:var(--card);border-radius:16px;
+  border:1px solid rgba(200,146,42,.3);box-shadow:0 4px 18px var(--shadow);
+  padding:38px 28px;text-align:center}
+.question{font-family:'Atkinson Hyperlegible',sans-serif;
+  font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.5;color:#1c1208}
+.contexte{font-size:1rem;color:var(--sepia);opacity:.75;margin-bottom:10px}
+.props{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px}
+.opt{font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;
+  background:var(--card);color:var(--sepia);
+  border:2.5px solid rgba(200,146,42,.45);border-radius:14px;cursor:pointer;
+  box-shadow:0 2px 8px var(--shadow);font-size:1.35rem;padding:20px 24px;
+  min-height:66px;width:100%;font-variant-numeric:tabular-nums;
+  transition:border-color .15s,background .15s,opacity .25s}
+.opt:hover{border-color:var(--gold);background:#fffdf7}
+.opt:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* Une proposition écartée s'efface. Elle ne se barre pas, ne rougit pas. */
+.opt.ecartee{opacity:.3;pointer-events:none;box-shadow:none;
+  border-color:rgba(200,146,42,.2)}
+.opt.trouvee{background:var(--green);border-color:var(--green);color:#fff}
+.suite{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  align-items:center}
+
+.ou{font-size:.8rem;color:var(--sepia);opacity:.5;letter-spacing:.1em;
+  text-transform:uppercase}
+
+/* ══ Comment s'en servir ══ */
+#regles h2{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.15rem;
+  color:var(--sepia);margin:20px 0 10px}
+#regles h2:first-child{margin-top:0}
+#regles ul{list-style:none}
+#regles li{margin-bottom:12px;line-height:1.6;font-size:1rem;color:#3a2a16}
+#regles b{color:var(--sepia);display:block}
+.avert{background:var(--card);border-left:4px solid var(--gold);
+  padding:14px 16px;border-radius:0 8px 8px 0;font-size:.95rem;line-height:1.6}
+.bas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  margin:26px 0 6px}
+.jdc-legal{text-align:center;padding:20px 14px 26px;font-size:.78rem;
+  line-height:1.6;color:var(--sepia);opacity:.6}
+.jdc-legal a{color:inherit}
+@media (max-width:520px){
+  .btn-start,.btn{width:100%}
+  .plateau{padding:30px 18px}
+}
+
+/* les confettis de la trame commune */
+.cp{position:fixed;top:-10px;width:9px;height:9px;border-radius:2px;z-index:60;pointer-events:none;animation:fall 2.6s ease-in forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.jdc-apropos{max-width:680px;margin:28px auto 8px;padding:0 16px;
+  font-family:'Nunito',system-ui,-apple-system,sans-serif;color:#5c3d1e;}
+.jdc-apropos>summary{cursor:pointer;list-style:none;font-size:.86rem;
+  letter-spacing:.02em;opacity:.62;padding:9px 0;text-align:center;
+  border-top:1px solid rgba(92,61,30,.16);}
+.jdc-apropos>summary::-webkit-details-marker{display:none}
+.jdc-apropos>summary::after{content:' \203A';display:inline-block;
+  transform:rotate(90deg);margin-left:5px;opacity:.7}
+.jdc-apropos[open]>summary::after{transform:rotate(-90deg)}
+.jdc-apropos>summary:hover,.jdc-apropos>summary:focus-visible{opacity:.95}
+.jdc-apropos .corps{font-size:.9rem;line-height:1.65;padding:6px 2px 18px;
+  text-align:left;opacity:.9}
+.jdc-apropos h2{font-size:.95rem;margin:16px 0 5px;color:#5c3d1e;
+  font-weight:700}
+.jdc-apropos p{margin:0 0 10px}
+.jdc-apropos ul{margin:0 0 10px;padding-left:20px}
+.jdc-apropos li{margin-bottom:5px}
+.jdc-apropos a{color:#2d6a4f}
+.hc .jdc-apropos{color:#000}
+.hc .jdc-apropos h2{color:#000}
+.hc .jdc-apropos>summary{opacity:1;border-top-color:#000}
+
+/* ══ Ce qui s'ajoute à la page de Rendre la monnaie (15 novembre 2026) ══ */
+#jeu [hidden]{display:none !important}
+.pouce{margin:-8px 0 -6px;font-size:.92rem}
+.pouce-texte{width:100%;max-width:520px;text-align:center;font-size:1.02rem;line-height:1.5;color:var(--sepia);
+  background:rgba(200,146,42,.09);border-radius:10px;padding:10px 14px}
+.trouve{width:100%;max-width:520px;text-align:center;font-size:1.05rem;line-height:1.5;
+  color:var(--green);font-weight:700}
+/* deux propositions effacées : le jeu propose son calcul et demande son avis */
+.daccord{width:100%;max-width:520px;background:var(--card);border:2px solid rgba(200,146,42,.6);
+  border-radius:14px;padding:18px 18px 16px;text-align:center;box-shadow:0 4px 14px var(--shadow)}
+.daccord p{font-size:1.08rem;line-height:1.55;color:#1c1208;margin:0 0 10px}
+.daccord strong{color:var(--sepia)}
+.daccord .d-question{font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;color:var(--sepia);margin-bottom:14px}
+.d-boutons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn-doux{background:var(--card);color:var(--sepia);border:2.5px solid rgba(200,146,42,.55);box-shadow:none}
+.btn-doux:hover{background:#fffdf7;border-color:var(--gold)}
+.etapes{width:100%;max-width:520px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.etapes li{background:var(--card);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;
+  padding:10px 14px;font-size:1.08rem;line-height:1.5}
+.etapes li.etape-fin{border-left-color:var(--green);font-weight:700;color:var(--green)}
+.opt.proposee{border-color:var(--gold)}
+/* le support de la partie (16 novembre) : un horaire, un agenda, un plan */
+.support{margin:4px -10px 16px;overflow-x:auto}
+.support-titre{font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;color:var(--sepia);font-size:1.02rem;margin-bottom:8px}
+.support-table{border-collapse:collapse;margin:0 auto;font-size:.92rem;font-variant-numeric:tabular-nums;background:#fffdf7}
+.support-table th,.support-table td{border:1px solid rgba(92,61,30,.25);padding:5px 6px;text-align:center}
+@media (max-width:420px){.support-table{font-size:.85rem}.support-table th,.support-table td{padding:4px 4px}}
+.support-table tr:first-child th{background:rgba(200,146,42,.14);color:var(--sepia)}
+.support-table th{font-weight:700;text-align:left;color:#3a2a16}
+.support-note{font-size:.9rem;color:var(--sepia);opacity:.85;margin-top:8px}
+.support-dessin svg{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+/* un petit article ou une petite histoire (19 novembre) */
+.support-article{text-align:left;background:#fffdf7;border:1px solid rgba(92,61,30,.2);border-radius:12px;padding:16px 18px}
+.art-rub{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sepia);opacity:.75}
+.support-article h3{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.3rem;line-height:1.25;color:var(--sepia);margin:4px 0 10px}
+.art-texte{font-size:1.1rem;line-height:1.65;color:#1c1208}
+.art-lieu{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+/* un ticket de caisse (Le ticket qui cloche, 19 novembre) */
+.ticket{position:relative;max-width:330px;margin:0 auto;text-align:left;font-family:'Atkinson Hyperlegible Mono','Courier New',monospace;
+  font-size:1rem;line-height:1.4;background:#fffdf7;border:1px solid rgba(92,61,30,.35);border-top:3px dotted rgba(92,61,30,.45);
+  border-bottom:3px dotted rgba(92,61,30,.45);padding:16px 16px 12px;color:#1c1208}
+.ticket-bq{text-align:center;font-weight:700;text-transform:uppercase}
+.ticket-ad{text-align:center;font-size:.9rem;opacity:.8}
+.ticket-lignes{width:100%;border-collapse:collapse;margin-top:10px;border-top:1px dashed rgba(92,61,30,.5)}
+.ticket-lignes td{padding:4px 0;vertical-align:top}
+.ticket-lignes td.p{text-align:right;white-space:nowrap;padding-left:10px}
+.ticket-lignes tr.tot td{border-top:1px dashed rgba(92,61,30,.5);font-weight:700;padding-top:6px}
+.ticket-merci{text-align:center;font-size:.9rem;opacity:.8;margin-top:8px}
+/* une page de petites annonces (Les petites annonces, 19 novembre) */
+.support-journal{text-align:left;background:#fffdf7;border-top:3px solid rgba(92,61,30,.55);border-bottom:3px solid rgba(92,61,30,.55);padding:8px 14px 10px}
+.journal-bandeau{text-align:center;font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sepia);margin-bottom:4px}
+.annonce{font-size:1.02rem;line-height:1.45;padding:7px 0;border-bottom:1px dotted rgba(92,61,30,.35)}
+.annonce:last-child{border-bottom:none}
+.annonce b{text-transform:uppercase}
+.annonce-n{display:inline-block;min-width:1.6em;font-weight:700}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Game",
+ "name": "Les petites annonces",
+ "description": "Une page de petites annonces du village : un vélo, un club, un chat perdu. Pour chaque demande, retrouvez l'annonce qui convient. Jeu de lecture gratuit, sans inscription, et la fiche à imprimer.",
+ "url": "https://jardinsdecelestine.com/jeu_petites_annonces",
+ "inLanguage": "fr",
+ "isAccessibleForFree": true,
+ "genre": "Jeu de lecture",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Les Jardins de Célestine",
+  "url": "https://jardinsdecelestine.com"
+ }
+}
+</script>
+
+<style id="feuille-papier">
+/* « Imprimer cette partie » : la feuille est construite à la demande par
+   imprimerPartie(), cachée à l'écran, et seule visible à l'impression
+   quand la page porte la classe .imprime (posée par le bouton). */
+#feuille{display:none}
+.imp-btn{font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer}
+@media print{
+  @page{size:A4 portrait;margin:11mm 14mm}
+  body.imprime{background:#fff!important;color:#000!important;padding:0!important;
+    margin:0!important;min-height:0!important;display:block!important}
+  body.imprime>*:not(#feuille){display:none!important}
+  body.imprime #feuille{display:block}
+  #feuille{font-family:'Atkinson Hyperlegible','Nunito',Arial,sans-serif;color:#000;
+    font-size:15pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #feuille .f-page{break-after:page;page-break-after:always}
+  #feuille .f-page:last-child{break-after:auto;page-break-after:auto}
+  #feuille .f-entete{display:flex;align-items:center;gap:3mm;
+    border-bottom:.3mm solid #999;padding-bottom:2mm;margin:0 0 4mm}
+  #feuille .f-entete img{width:13mm;height:13mm;display:block}
+  #feuille .f-marque{font-size:16pt;font-weight:700;line-height:1.1}
+  #feuille .f-titre{font-size:24pt;font-weight:700;margin:0 0 2mm;line-height:1.15}
+  #feuille .f-consigne{font-size:15pt;margin:0 0 6mm}
+  #feuille .f-pied{border-top:.3mm solid #999;padding-top:2mm;margin:4mm 0 0;line-height:1.3}
+  #feuille .f-pied .f-site{font-size:12pt;font-weight:700;margin:0}
+  #feuille .f-pied .f-jeu{font-size:10.5pt;color:#333;margin:0}
+  /* blocs communs aux jeux en séries */
+  #feuille .f-num{font-size:15pt;font-weight:700}
+  #feuille .f-mot{border:.5mm solid #000;border-radius:3mm;padding:3mm 1mm;
+    text-align:center;font-size:17pt;font-weight:700;min-height:17mm;display:flex;
+    align-items:center;justify-content:center;white-space:normal;line-height:1.15}
+  #feuille .f-mot.f-long{font-size:15pt}
+  #feuille .f-boites{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));
+    gap:3.5mm;margin:0 0 7mm}
+  #feuille .f-rep{list-style:none;padding:0;margin:0}
+  #feuille .f-rep li{font-size:15pt;margin:0 0 5mm}
+  #feuille .f-lignes{list-style:none;padding:0;margin:0}
+  #feuille .f-lignes li{display:flex;align-items:flex-end;gap:3mm;height:14mm;
+    font-size:15pt;font-weight:700}
+  #feuille .f-lignes li::after{content:'';flex:1;border-bottom:.4mm solid #000;margin-bottom:1.6mm}
+  #feuille .f-bloc{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+
+<style id="feuille-papier-qcm">
+@media print{
+  #feuille .f-qcm{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));column-gap:9mm;row-gap:4.5mm}
+  #feuille .f-q{display:flex;align-items:center;gap:3mm;flex-wrap:wrap;break-inside:avoid}
+  #feuille .f-q .f-num{min-width:9mm}
+  #feuille .f-q .f-enonce{flex:1;font-size:16pt;font-weight:700}
+  #feuille .f-q.f-large .f-enonce{flex:1 1 calc(100% - 13mm);font-weight:400}
+  #feuille .f-q.f-large .f-choix{margin-left:12mm}
+  #feuille .f-choix{display:flex;gap:2.5mm}
+  #feuille .f-choix span{border:.4mm solid #000;border-radius:2mm;padding:1mm 2.5mm;min-width:11mm;
+    text-align:center;font-weight:700;font-size:15pt;white-space:nowrap}
+  #feuille .f-q.f-sol .f-enonce{font-weight:400}
+  #feuille .f-q.f-sol strong{font-weight:700;text-decoration:underline;text-underline-offset:1mm}
+}
+</style>
+
+<style id="feuille-papier-calcul">
+/* des énoncés de deux ou trois lignes : un peu plus serrés que ceux de Rendre la monnaie,
+   pour que six questions tiennent sur une page */
+@media print{
+  #feuille .f-qcm{row-gap:3.5mm}
+  #feuille .f-q.f-large .f-enonce{font-size:14pt;line-height:1.3}
+  #feuille .f-choix span{font-size:14pt}
+  #feuille .f-q.f-sol .f-enonce{font-size:13pt;line-height:1.3}
+  #feuille .f-support{margin:0 0 4mm;break-inside:avoid}
+  #feuille .f-support ~ .f-qcm{row-gap:2.5mm}
+  #feuille .f-support ~ .f-qcm .f-q.f-large .f-enonce{font-size:12.5pt;line-height:1.25}
+  #feuille .f-support ~ .f-qcm .f-choix span{font-size:12.5pt;padding:.6mm 2mm}
+  #feuille .support-titre{font-size:13pt;font-weight:700;margin:0 0 2mm}
+  #feuille .support-table{border-collapse:collapse;font-size:11pt}
+  #feuille .support-table th,#feuille .support-table td{border:.3mm solid #555;padding:.6mm 2.5mm;text-align:center}
+  #feuille .support-table th{text-align:left}
+  #feuille .support-note{font-size:11pt;margin:1.5mm 0 0}
+  #feuille .support-dessin svg{width:100mm;height:auto}
+  /* un petit article ou une petite histoire, en colonnes comme dans un journal (19 novembre) */
+  #feuille .support-article{border-top:.6mm solid #555;padding-top:2mm}
+  #feuille .art-rub{font-size:9.5pt;letter-spacing:.12em;text-transform:uppercase;color:#555;margin:0}
+  #feuille .support-article h3{font-size:19pt;line-height:1.1;margin:.5mm 0 2mm}
+  #feuille .art-texte{columns:2;column-gap:7mm;column-rule:.25mm solid #999;font-size:12pt;line-height:1.38;
+    text-align:justify;hyphens:auto;margin:0}
+  #feuille .art-lieu{text-transform:uppercase;letter-spacing:.04em}
+  #feuille .f-tickets{display:grid;grid-template-columns:1fr 1fr;gap:9mm 9mm;margin-top:4mm}
+  #feuille .ticket{position:relative;font-family:'Atkinson Hyperlegible Mono','Courier New',monospace;font-size:12pt;line-height:1.35;
+    border:.35mm solid #777;border-top:1.2mm dotted #777;border-bottom:1.2mm dotted #777;padding:6mm 5mm 4mm;break-inside:avoid}
+  #feuille .ticket-lettre{position:absolute;top:-5mm;left:-4mm;width:10mm;height:10mm;border-radius:50%;background:#fff;border:.4mm solid #555;
+    font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;font-size:13pt;display:flex;align-items:center;justify-content:center}
+  #feuille .ticket-bq{text-align:center;font-weight:700;text-transform:uppercase;margin:0}
+  #feuille .ticket-ad{text-align:center;font-size:10.5pt;margin:0}
+  #feuille .ticket-lignes{width:100%;border-collapse:collapse;margin-top:3mm;border-top:.3mm dashed #777}
+  #feuille .ticket-lignes td{padding:1.2mm 0;vertical-align:top}
+  #feuille .ticket-lignes td.p{text-align:right;white-space:nowrap;padding-left:3mm}
+  #feuille .ticket-lignes tr.tot td{border-top:.3mm dashed #777;font-weight:700;padding-top:2mm}
+  #feuille .ticket-merci{text-align:center;font-size:10pt;margin:2.5mm 0 0}
+  #feuille .support-journal{border-top:.6mm solid #555;border-bottom:.6mm solid #555;padding:2mm 0 3mm;columns:2;column-gap:8mm;column-rule:.25mm solid #999}
+  #feuille .journal-bandeau{column-span:all;text-align:center;font-size:14pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 2mm}
+  #feuille .annonce{break-inside:avoid;font-size:12.5pt;line-height:1.35;padding:2mm 0 2.4mm;border-bottom:.25mm dotted #999;margin:0}
+  #feuille .annonce b{text-transform:uppercase}
+  #feuille .annonce-n{display:inline-block;min-width:7mm;font-weight:700}
+  #feuille .f-demandes{display:flex;flex-direction:column;gap:5mm;margin-top:6mm}
+  #feuille .f-demande{display:flex;justify-content:space-between;align-items:flex-end;gap:5mm;font-size:13.5pt;line-height:1.35}
+  #feuille .f-demande .f-case{white-space:nowrap}
+  #feuille .f-demande .f-case span{display:inline-block;width:13mm;border-bottom:.4mm dotted #333;margin-left:2mm}
+}
+</style>
+</head>
+<body>
+
+<a class="jdc-retour" href="jeux.html">← Retour aux jeux</a>
+<header>
+  <h1>Les petites <em>annonces</em></h1>
+  <p>La bonne annonce pour chaque demande</p>
+  <div class="divider"></div>
+</header>
+
+<main>
+
+<section class="ecran" id="accueil">
+  <p class="chapo">Une page de petites annonces du village. Pour chaque demande, retrouvez l'annonce qui convient.</p>
+  <h2>Choisissez votre niveau</h2>
+  <div class="opt-group">
+    <div class="btn-row" id="niveaux">
+      <div class="lvl-card active" data-n="simple"
+           tabindex="0" role="button">
+        <span class="lvl-ico">⭐</span>
+        <span class="lvl-name">Simple</span>
+        <span class="lvl-ops">deux propositions</span>
+      </div>
+      <div class="lvl-card" data-n="moyen"
+           tabindex="0" role="button">
+        <span class="lvl-ico">⭐⭐</span>
+        <span class="lvl-name">Intermédiaire</span>
+        <span class="lvl-ops">trois propositions</span>
+      </div>
+      <div class="lvl-card" data-n="difficile"
+           tabindex="0" role="button">
+        <span class="lvl-ico">⭐⭐⭐</span>
+        <span class="lvl-name">Difficile</span>
+        <span class="lvl-ops">trois propositions, sans coup de pouce</span>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="btn-start" id="bJouer">▶ Commencer</button>
+  <button type="button" class="discret" id="bRegles">Comment s'en servir</button>
+</section>
+
+<section class="ecran" id="jeu" hidden>
+  <div class="plateau">
+    <p class="contexte" id="contexte" hidden></p>
+    <div class="support" id="support" hidden></div>
+    <p class="question" id="question"></p>
+  </div>
+  <div class="props" id="props"></div>
+  <button type="button" class="discret pouce" id="bPouce">Un coup de pouce</button>
+  <p class="pouce-texte" id="pouceTexte" hidden></p>
+  <div class="trouve" id="trouve" hidden><p class="calc"></p></div>
+  <div class="daccord" id="daccord" hidden>
+    <p>J’ai trouvé <strong id="dRep"></strong>&nbsp;: <span id="dCalc"></span></p>
+    <p class="d-question">Vous êtes d’accord avec moi&nbsp;?</p>
+    <div class="d-boutons">
+      <button type="button" class="btn" id="bOui">Oui, d’accord</button>
+      <button type="button" class="btn btn-doux" id="bRefais">Je refais le calcul</button>
+    </div>
+  </div>
+  <ol class="etapes" id="etapes" hidden></ol>
+  <button type="button" class="btn btn-doux" id="bEnsuite" hidden>Et ensuite&nbsp;?</button>
+  <div class="suite">
+    <button type="button" class="btn" id="bPasser">Question suivante</button>
+    <span class="ou">ou</span>
+    <button type="button" class="discret" id="bAccueil1">↩ Revenir au début</button>
+    <button type="button" class="discret" onclick="imprimerPartie()"><span aria-hidden="true">🖨</span> Imprimer cette partie</button>
+  </div>
+</section>
+
+<section class="ecran" id="fin" hidden>
+  <div class="plateau" style="text-align:center">
+    <div class="jdc-fete" style="font-size:2.4rem;line-height:1">🎉</div>
+    <h2 style="margin:10px 0 6px">Bravo !</h2>
+    <p id="finTexte" style="margin:0 0 18px">Le tour est fait : chaque demande a trouvé son annonce.</p>
+    <div class="props">
+      <button type="button" class="btn" id="bRejouer">Rejouer</button>
+      <button type="button" class="discret" id="bAccueil3">↩ Revenir au début</button>
+      <button type="button" class="discret" onclick="imprimerPartie()"><span aria-hidden="true">🖨</span> Imprimer cette partie</button>
+    </div>
+  </div>
+</section>
+
+<section class="ecran" id="regles" hidden>
+  <h2>Comment s'en servir</h2>
+  <ul>
+    <li><b>Une page d'annonces, quatre demandes.</b> Les annonces restent affichées au-dessus de chaque demande : on peut les relire autant qu'on veut.</li>
+    <li><b>On peut réessayer.</b> Une proposition qui ne va pas s'efface simplement, et les autres restent. Rien ne devient rouge, rien ne sonne.</li>
+    <li><b>Si les autres propositions se sont effacées, le jeu propose sa réponse.</b> Il dit comment il l'a trouvée et demande si vous êtes d'accord.</li>
+    <li><b>Un coup de pouce, si on veut.</b> Il dit où regarder, sans donner la réponse.</li>
+    <li><b>Aucun score, aucun chronomètre.</b> On passe à la suivante quand on veut.</li>
+  </ul>
+  <p class="avert">Ce n'est pas un soin et ça ne remplace rien. C'est une activité de loisir. Cette page ne demande aucune information personnelle. Seul un signal anonyme, quel jeu a été joué, est compté, jamais le résultat.</p>
+  <div class="bas">
+    <button type="button" class="btn-start" id="bAccueil2">↩ Revenir au début</button>
+  </div>
+</section>
+
+</main>
+
+
+<details class="jdc-apropos">
+<summary>À propos de ce jeu</summary>
+<div class="corps">
+<p><strong>Les petites annonces</strong> · Une page de petites annonces comme dans le journal du village : on les lit, et on trouve celle qui répond à chaque demande, le bon prix, le bon jour, le bon endroit.</p>
+<h2>Ce que ce jeu n'est pas</h2>
+<p>Il n'y a ni compte à créer, ni adresse à donner, ni application à installer, ni publicité, ni chronomètre. Rien ne se compte et rien ne se ferme : on peut recommencer autant de fois qu'on veut. Ce jeu est une activité de loisir. Ce n'est ni un dispositif médical, ni un test, ni une évaluation, et il ne remplace aucun accompagnement.</p>
+<h2>Qui le propose</h2>
+<p>Les Jardins de Célestine, un projet d’habitat partagé pour personnes atteintes de maladies neurodégénératives, mettent leurs jeux à disposition gratuitement. Le site ne vend rien. <a href="projet.html">Découvrir le projet</a> · <a href="jeux.html">Voir tous les jeux</a>.</p>
+</div>
+</details>
+<footer class="jdc-legal">
+  <a href="mentions-legales.html">Mentions légales</a>
+  <span aria-hidden="true"> · </span>
+  <span>Les jeux sont des activités de loisir, sans valeur médicale.</span>
+  <span aria-hidden="true"> · </span>
+  <a href="signaler.html?jeu=Les%20petites%20annonces&amp;p=jeu_petites_annonces" target="_blank" rel="noopener">Signaler un problème</a>
+</footer>
+<script>/* Sortie datée (programme du 13 décembre 2026) : avant le 2027-01-24, ce jeu n’est pas encore ouvert.
+   Pour l’essayer avant : ?apercu=1 dans l’adresse. */
+(function () {
+  var m = /[?&]date=(\d{4})-(\d{2})-(\d{2})/.exec(location.search), auj = m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date();
+  if (auj >= new Date(2027, 0, 24) || /[?&]apercu=1/.test(location.search)) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    var main = document.querySelector('main'); if (!main) return;
+    main.innerHTML = '<section class="ecran" style="text-align:center;padding:30px 10px"><h2 style="font-family:Atkinson Hyperlegible,sans-serif;color:#5c3d1e;margin-bottom:14px">Ce jeu arrive bientôt</h2>'
+      + '<p style="font-size:1.1rem;line-height:1.6">Il sera ouvert le dimanche 24 janvier 2027.</p>'
+      + '<p style="margin-top:18px"><a href="espace-jeux/" style="color:#2d6a4f;font-weight:700">Voir les jeux déjà ouverts</a></p></section>';
+  });
+})();
+</script>
+<script src="jdc-parcours.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  /* Les petites annonces (jeux de 2027, liste « Idées de jeux 2027 » triée par Flo).
+     Moteur de La balance du marché, élargi :
+       - un support commun à la partie (un horaire, un agenda, un plan, un texte), affiché
+         au-dessus de chaque question et imprimé une fois en tête de feuille : le générateur
+         définit alors partie(niv) qui rend { s: support, qs: [questions] } ;
+       - « Je refais le calcul » seulement quand il y a un calcul en plusieurs étapes ;
+       - 19 novembre 2026 : un support « article » (La petite histoire), et des questions à
+         deux propositions (« avant » ou « après »), posées dans l'ordre de q.ordre.
+     Ce qui a été décidé avec Flo le 15 novembre, inchangé :
+       - pas de chrono, pas de score ;
+       - une proposition qui ne va pas s'efface sans rien dire ;
+       - quand les autres propositions se sont effacées, le jeu ne donne pas la réponse toute
+         faite : il dit comment il l'a trouvée et demande « Vous êtes d'accord avec moi ? » ;
+       - un coup de pouce à la demande ;
+       - pas de passage automatique : la réponse reste affichée jusqu'à « Question suivante ». */
+  var PAR_PARTIE = 6;
+  function hasard(n) { return Math.floor(Math.random() * n); }
+  function pioche(a) { return a[hasard(a.length)]; }
+  function melange(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = hasard(i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  /* espace insécable pour les milliers : « 1 000 » */
+  var FIN = ' ';
+  function nb(x) {
+    var r = Math.round(x * 1000) / 1000, neg = r < 0; r = Math.abs(r);
+    var ent = Math.floor(r + 1e-9), dec = Math.round((r - ent) * 1000);
+    var s = String(ent).replace(/\B(?=(\d{3})+(?!\d))/g, FIN);
+    if (dec) s += ',' + String(dec + 1000).slice(1).replace(/0+$/, '');
+    return (neg ? '−' : '') + s;
+  }
+  /* prix à la française, toujours deux décimales : « 4,80 € » */
+  function eur(x) { return (Math.round(x * 100) / 100).toFixed(2).replace('.', ',') + ' €'; }
+  function deuxAutres(bonne, candidats) {
+    var vus = {}, out = [];
+    vus[bonne] = true;
+    melange(candidats).forEach(function (c) { if (out.length < 2 && !vus[c]) { vus[c] = true; out.push(c); } });
+    return out;
+  }
+
+  /* ══ LES PETITES ANNONCES (19 novembre 2026) ═════════════════════════
+     Proposé à Flo et validé : une page de petites annonces, et pour chaque demande,
+     l'annonce qui convient. Règle de Flo : pas piégeux, pas trop d'informations, une
+     seule réponse possible et aucun doute, mais pas trop simple (le niveau des trois vélos
+     dont deux sont près de la gare). Six pages d'annonces, une par saison ou presque.
+     Le niveau ne change pas les annonces : il change le nombre de propositions à l'écran
+     (Simple : deux, la bonne et la plus proche ; ensuite trois). */
+  var SANS_REFAIS = true;
+  /* 19 novembre, retour de Flo : varier les annonces, pas seulement « vends » : donne, propose,
+     cherche (« cherche heures de jardinage », « cherche nounou », « cherche covoiturage pour aller
+     faire les courses »), garde de chien (pas « pet-sitter » : « les vieux vont pas comprendre »).
+     Les demandes se lisent dans les deux sens : on cherche une annonce qui propose, ou on répond
+     à quelqu'un qui cherche. */
+  var PAGES = [
+    { id: 'velos', a: [
+      ['Vends vélo de dame', 'panier à l’avant, très bon état. 70 €. Quartier de l’église.'],
+      ['Donne vélo de dame', 'pneus à regonfler. À prendre près de la gare.'],
+      ['Vends vélo d’homme', 'bon état. 35 €. Près de la gare.'],
+      ['Propose heures de ménage', 'et de repassage, le matin. Personne sérieuse.'],
+      ['Cherche quelqu’un', 'pour quelques heures de jardinage le samedi. Rémunéré.'],
+      ['Donne chatons', 'propres et câlins, contre bons soins. Ferme des Peupliers.'],
+      ['Cherche quelqu’un', 'pour garder mon chien pendant mes vacances d’août.'],
+      ['Propose de promener', 'votre chien en semaine, quartier du lavoir.']],
+      d: [['Vous voudriez un vélo de dame, sans rien payer.', 2, [1, 3], 'on y donne un vélo de dame ; celui du n° 1 coûte 70 € et le n° 3 est un vélo d’homme'],
+          ['Vous aimez jardiner et vous cherchez un petit travail le samedi.', 5, [4, 8], 'quelqu’un cherche des heures de jardinage le samedi ; le n° 4 propose du ménage'],
+          ['Vous aimez les chiens et vous restez chez vous tout l’été : qui a besoin de vous ?', 7, [8, 6], 'quelqu’un cherche une personne pour garder son chien en août ; le n° 8 propose ses services, il ne cherche personne'],
+          ['Votre petit-fils voudrait un chaton.', 6, [7, 2], 'la ferme des Peupliers donne des chatons']] },
+    { id: 'bois', a: [
+      ['Vends bois de chauffage', 'chêne coupé en 33 cm, livré à domicile. 80 € le stère.'],
+      ['Vends bois de chauffage', 'hêtre en 50 cm, à prendre sur place. 60 € le stère.'],
+      ['Cherche covoiturage', 'pour aller faire les courses au supermarché le vendredi matin. Je participe à l’essence.'],
+      ['Propose une place', 'dans ma voiture pour aller à la ville, le mardi.'],
+      ['Chorale du village', 'cherche des voix d’hommes. Répétitions le jeudi à 18 h.'],
+      ['Propose cours de piano', 'pour adultes débutants, le lundi soir.'],
+      ['Perdu chat tigré', 'collier bleu, quartier du lavoir.'],
+      ['Trouvé chat noir', 'très câlin, près de la gare. Il attend son maître.']],
+      d: [['Vous voulez du bois déjà coupé, livré chez vous.', 1, [2, 4], 'du chêne livré à domicile ; le n° 2 est à prendre sur place'],
+          ['Vous allez au supermarché en voiture le vendredi matin, et vous avez de la place.', 3, [4, 2], 'quelqu’un cherche à faire ses courses en voiture le vendredi matin ; le n° 4 propose une place, il ne cherche personne'],
+          ['Votre mari aimerait chanter avec d’autres.', 5, [6, 4], 'la chorale du village cherche des voix d’hommes ; le n° 6, c’est du piano'],
+          ['Votre voisine a perdu son chat noir.', 8, [7, 5], 'quelqu’un a trouvé un chat noir près de la gare ; le chat du n° 7 est tigré']] },
+    { id: 'jardin', a: [
+      ['Donne plants de tomates', 'une vingtaine, à prendre avant samedi. Jardins familiaux.'],
+      ['Vends plants de tomates', 'en godets, 1 € pièce. Marché du mercredi.'],
+      ['Cherche quelqu’un', 'pour tondre une petite pelouse, le samedi matin.'],
+      ['Jardinier', 'propose ses services : taille des haies et des arbres fruitiers.'],
+      ['Vends tondeuse électrique', 'peu servie, prête à tondre. 70 €.'],
+      ['Cherche nounou', 'pour garder deux enfants le mercredi, de 8 h à 18 h.'],
+      ['Retraitée propose', 'd’aller chercher vos enfants à la sortie de l’école, le soir.'],
+      ['Club de marche', '5 km tous les mardis, départ place de l’Église à 9 h.']],
+      d: [['Vous voudriez des plants de tomates sans rien payer.', 1, [2, 4], 'les jardins familiaux donnent des plants ; ceux du n° 2 coûtent 1 € pièce'],
+          ['Vos haies ont trop poussé : il faut les tailler.', 4, [3, 5], 'le jardinier taille les haies ; le n° 3 cherche quelqu’un pour tondre'],
+          ['Vous aimez les enfants et vous êtes libre le mercredi.', 6, [7, 8], 'une famille cherche une nounou le mercredi ; le n° 7 propose ses services, elle ne cherche personne'],
+          ['Vous cherchez une tondeuse prête à servir.', 5, [3, 4], 'une tondeuse électrique prête à tondre ; le n° 3 cherche quelqu’un pour tondre']] },
+    { id: 'vacances', a: [
+      ['Loue maison', 'au bord de la mer, 4 personnes, en juillet. Jardin.'],
+      ['Loue studio', 'à la montagne, 2 personnes, en août.'],
+      ['Cherche quelqu’un', 'pour arroser mes plantes pendant mes vacances d’août. Quartier des Lilas.'],
+      ['Propose de garder', 'votre chat chez moi pendant vos vacances. Quartier de la poste.'],
+      ['Donne chaise longue', 'en toile, un peu usée mais solide.'],
+      ['Vends chaise longue', 'rayée, comme neuve. 20 €.'],
+      ['Concours de belote', 'au café des Sports, samedi à 14 h.'],
+      ['Concours de pétanque', 'en doublette, dimanche à 9 h, place de la Fontaine.']],
+      d: [['Vous partez en vacances : qui peut garder votre chat ?', 4, [3, 2], 'quelqu’un propose de garder les chats pendant les vacances ; le n° 3 cherche quelqu’un pour ses plantes'],
+          ['Vous cherchez une maison à la mer pour la famille, en juillet.', 1, [2, 4], 'une maison au bord de la mer pour 4 personnes, en juillet ; le n° 2 est à la montagne'],
+          ['Vous cherchez une chaise longue sans rien dépenser.', 5, [6, 7], 'on y donne une chaise longue ; celle du n° 6 coûte 20 €'],
+          ['Vous habitez le quartier des Lilas, vous restez tout l’été et vous aimez les fleurs.', 3, [4, 1], 'quelqu’un des Lilas cherche une personne pour arroser ses plantes en août']] },
+    { id: 'automne', a: [
+      ['Vends pommes de terre', 'de mon jardin, sac de 25 kg. 15 €.'],
+      ['Donne pommes', 'du verger, à ramasser soi-même.'],
+      ['Couturière', 'propose ourlets et retouches, à domicile. Prix doux.'],
+      ['Cherche quelqu’un', 'pour me tricoter un pull. Je fournis la laine.'],
+      ['Cours d’informatique', 'pour débutants, gratuits, le mercredi, à la médiathèque.'],
+      ['Jeune homme propose', 'son aide pour vos démarches sur Internet, le samedi. Payant.'],
+      ['Cherche covoiturage', 'pour aller au marché du jeudi. Je participe à l’essence.'],
+      ['Vide-grenier', 'ouvert à tous, dimanche de 8 h à 18 h, place de la mairie.']],
+      d: [['Le bas de votre pantalon est trop long.', 3, [4, 6], 'la couturière fait les ourlets ; le n° 4 cherche une tricoteuse'],
+          ['Vous voulez apprendre à vous servir d’un ordinateur, sans payer.', 5, [6, 3], 'les cours d’informatique gratuits ; l’aide du n° 6 est payante'],
+          ['Vous tricotez très bien et vous avez du temps.', 4, [3, 7], 'quelqu’un cherche une personne pour lui tricoter un pull'],
+          ['Vous voulez des pommes sans rien dépenser.', 2, [1, 8], 'on y donne des pommes du verger ; le n° 1 vend des pommes de terre']] },
+    { id: 'noel', a: [
+      ['Vends sapin artificiel', '1,80 m, avec ses guirlandes. 30 €.'],
+      ['Sapins naturels', 'toutes tailles, à la ferme des Pins.'],
+      ['Chorale de Noël', 'concert gratuit à l’église, le 20 décembre à 17 h.'],
+      ['Cherche des bras', 'pour décorer la salle des fêtes avant le repas des anciens, le 19 décembre.'],
+      ['Traiteur', 'bûches et chapons sur commande, avant le 15 décembre.'],
+      ['Cherche covoiturage', 'pour le marché de Noël de la ville, samedi après-midi.'],
+      ['Perdu gants en laine', 'verts, près du marché.'],
+      ['Trouvé écharpe en laine', 'grise, devant la poste.']],
+      d: [['Vous voulez un vrai sapin, qui sent bon la forêt.', 2, [1, 5], 'la ferme des Pins vend des sapins naturels ; celui du n° 1 est artificiel'],
+          ['Vous voulez commander la bûche du réveillon.', 5, [2, 3], 'le traiteur prend les commandes de bûches'],
+          ['Vous avez perdu votre écharpe grise.', 8, [7, 6], 'quelqu’un a trouvé une écharpe grise devant la poste ; le n° 7 a perdu des gants'],
+          ['Vous avez des idées de décoration et vous êtes libre le 19 décembre.', 4, [3, 6], 'on cherche des bras pour décorer la salle des fêtes le 19 décembre']] }
+  ];
+  var file = [];
+  var impose = null;
+  window.__page = function (id) { impose = id; };
+  function partie(niv) {
+    var p = null;
+    if (impose) { p = PAGES.filter(function (x) { return x.id === impose; })[0]; impose = null; }
+    if (!p) { if (!file.length) file = melange(PAGES); p = file.pop(); }
+    var n = function (k) { return 'l’annonce n° ' + k; };
+    return { s: { annonces: p.a.map(function (x) { return { t: x[0], d: x[1] }; }) }, id: p.id,
+      qs: p.d.map(function (x) {
+        return { c: '', q: x[0] + ' Quelle annonce ?', b: n(x[1]), m: (niv === 'simple' ? x[2].slice(0, 1) : x[2]).map(n),
+          ordre: null, calc: [x[3]], aide: niv === 'difficile' ? '' : 'Lisez les annonces une par une : laquelle répond à tout ce qui est demandé ?' };
+      }) };
+  }
+  /* la feuille : la page d'annonces, les quatre demandes avec une case pour le numéro, les réponses en page 2 */
+  function imprimer(paquet) {
+    var f = feuilleNeuve();
+    var p1 = feuilleOuvre('Les petites annonces', 'Lisez les annonces. Pour chaque demande, écrivez le numéro de l’annonce qui convient.', 'jeu_petites_annonces');
+    var sp = feuilleEl('div', 'f-support'); dessinerSupport(support, sp); p1.appendChild(sp);
+    var dem = feuilleEl('div', 'f-demandes'), rep = feuilleEl('div', 'f-qcm');
+    paquet.forEach(function (c, k) {
+      var l = feuilleEl('div', 'f-demande');
+      l.appendChild(feuilleEl('span', null, c.q.replace(/ Quelle annonce \?$/, '')));
+      var cs = feuilleEl('span', 'f-case', 'Annonce n°'); cs.appendChild(feuilleEl('span'));
+      l.appendChild(cs); dem.appendChild(l);
+      var r = feuilleEl('div', 'f-q f-sol f-large');
+      r.appendChild(feuilleEl('span', 'f-num', (k + 1) + '.'));
+      var e = feuilleEl('span', 'f-enonce');
+      e.appendChild(feuilleEl('strong', null, c.b.charAt(0).toUpperCase() + c.b.slice(1)));
+      e.appendChild(document.createTextNode(' : ' + c.calc[0] + '.'));
+      r.appendChild(e); rep.appendChild(r);
+    });
+    p1.appendChild(dem); feuilleFerme(p1); f.appendChild(p1);
+    var p2 = feuilleOuvre('Les petites annonces : les réponses', null, 'jeu_petites_annonces');
+    p2.appendChild(rep); feuilleFerme(p2); f.appendChild(p2);
+    feuilleImprime('annonces');
+  }
+
+
+  /* espaces insécables du français avant ? ! : ; » et après « */
+  function fr(s) { return String(s).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); }
+  function soigner(q) {
+    q.q = fr(q.q); q.aide = fr(q.aide || '');
+    q.calc = q.calc.map(function (s) { return fr(s).replace(/ ([−=×÷+]) /g, ' $1 '); });
+    return q;
+  }
+  function propositions(c) {
+    var p = [c.b].concat(c.m);
+    return c.ordre ? c.ordre.slice() : melange(p);
+  }
+  var support = null;
+  function fabriquer(niv) {
+    if (typeof partie === 'function') {
+      var p = partie(niv);
+      support = p.s || null;
+      return p.qs.slice(0, PAR_PARTIE).map(soigner);
+    }
+    var deja = {}, out = [], n = 0;
+    while (out.length < PAR_PARTIE && n < 400) {
+      var q = soigner(question(niv)); n++;
+      var cle = q.q + (q.s ? JSON.stringify(q.s) : '');
+      if (deja[cle] || q.m.length < 1) continue;
+      deja[cle] = true; out.push(q);
+    }
+    return out;
+  }
+  /* pour les essais : des questions tirées sans toucher à l'écran */
+  window.__questions = function (niv, n) {
+    var o = [];
+    if (typeof partie === 'function') {
+      while (o.length < n) { var p = partie(niv); p.qs.forEach(function (q) { q.s = p.s; o.push(soigner(q)); }); }
+      return o.slice(0, n);
+    }
+    for (var k = 0; k < n; k++) o.push(soigner(question(niv)));
+    return o;
+  };
+  window.__phrase = function (c) { return phrase(c); };
+
+  var ecrans = {
+    accueil: document.getElementById('accueil'),
+    jeu:     document.getElementById('jeu'),
+    regles:  document.getElementById('regles'),
+    fin:     document.getElementById('fin')
+  };
+  function montrer(nom) {
+    Object.keys(ecrans).forEach(function (k) { ecrans[k].hidden = (k !== nom); });
+    window.scrollTo(0, 0);
+  }
+  function finir() {
+    if (typeof JDC !== 'undefined') {
+      JDC.enregistrer('annonces', { simple: 1, moyen: 2, difficile: 3 }[niveau] || 1, true, { variante: 'niveau' + niveau });
+    }
+    montrer('fin');
+    confetti();
+  }
+
+  var niveau = 'simple';
+  var paquet = [], pose = 0, actuelle = null;
+  window.__actuelle = function () { return actuelle && actuelle.b; };
+  function brasser() { paquet = fabriquer(niveau); pose = 0; }
+
+  var elS = document.getElementById('support');
+  var elQ = document.getElementById('question');
+  var elC = document.getElementById('contexte');
+  var elP = document.getElementById('props');
+  var elPouce = document.getElementById('pouceTexte');
+  var bPouce = document.getElementById('bPouce');
+  var elOk = document.getElementById('trouve');
+  var elD = document.getElementById('daccord');
+  var elDRep = document.getElementById('dRep');
+  var elDCalc = document.getElementById('dCalc');
+  var elEt = document.getElementById('etapes');
+  var bEnsuite = document.getElementById('bEnsuite');
+  function maj(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* le support de la partie : un tableau (horaire, agenda), un dessin (plan) ou un texte */
+  function dessinerSupport(s, dans) {
+    dans.innerHTML = '';
+    if (!s) { dans.hidden = true; return; }
+    dans.hidden = false;
+    if (s.article) {
+      var a = s.article, art = feuilleEl('div', 'support-article');
+      art.appendChild(feuilleEl('p', 'art-rub', a.rubrique));
+      art.appendChild(feuilleEl('h3', null, a.titre));
+      var p = feuilleEl('p', 'art-texte');
+      if (a.lieu) { p.appendChild(feuilleEl('span', 'art-lieu', a.lieu + '.')); p.appendChild(document.createTextNode(' ')); }
+      p.appendChild(document.createTextNode(a.texte));
+      art.appendChild(p);
+      dans.appendChild(art);
+    }
+    if (s.ticket) dans.appendChild(dessinerTicket(s.ticket));
+    if (s.annonces) {
+      var j = feuilleEl('div', 'support-journal');
+      j.appendChild(feuilleEl('p', 'journal-bandeau', 'Petites annonces'));
+      s.annonces.forEach(function (x, i) {
+        var a = feuilleEl('p', 'annonce');
+        a.appendChild(feuilleEl('span', 'annonce-n', (i + 1) + '.'));
+        a.appendChild(feuilleEl('b', null, x.t));
+        a.appendChild(document.createTextNode(', ' + x.d));
+        j.appendChild(a);
+      });
+      dans.appendChild(j);
+    }
+    if (s.titre) dans.appendChild(feuilleEl('p', 'support-titre', s.titre));
+    if (s.svg) { var d = document.createElement('div'); d.className = 'support-dessin'; d.innerHTML = s.svg; dans.appendChild(d); }
+    if (s.lignes) {
+      var t = document.createElement('table'); t.className = 'support-table';
+      if (s.entetes) {
+        var tr = document.createElement('tr');
+        s.entetes.forEach(function (h) { tr.appendChild(feuilleEl('th', null, h)); });
+        t.appendChild(tr);
+      }
+      s.lignes.forEach(function (l) {
+        var tr = document.createElement('tr');
+        l.forEach(function (x, i) { tr.appendChild(feuilleEl(i === 0 ? 'th' : 'td', null, x)); });
+        t.appendChild(tr);
+      });
+      dans.appendChild(t);
+    }
+    if (s.note) dans.appendChild(feuilleEl('p', 'support-note', s.note));
+  }
+  /* un ticket de caisse : la boutique, l'adresse, la date, les lignes et le total */
+  function dessinerTicket(t) {
+    var d = feuilleEl('div', 'ticket');
+    if (t.lettre) d.appendChild(feuilleEl('span', 'ticket-lettre', t.lettre));
+    d.appendChild(feuilleEl('p', 'ticket-bq', t.boutique));
+    d.appendChild(feuilleEl('p', 'ticket-ad', t.adresse));
+    d.appendChild(feuilleEl('p', 'ticket-ad', t.date));
+    var tb = feuilleEl('table', 'ticket-lignes');
+    t.lignes.forEach(function (l) {
+      var tr = feuilleEl('tr');
+      var a = feuilleEl('td'); a.textContent = l[0];
+      if (l[2]) { a.appendChild(document.createElement('br')); a.appendChild(document.createTextNode(l[2])); }
+      tr.appendChild(a); tr.appendChild(feuilleEl('td', 'p', l[1])); tb.appendChild(tr);
+    });
+    var tr = feuilleEl('tr', 'tot'); tr.appendChild(feuilleEl('td', null, 'TOTAL')); tr.appendChild(feuilleEl('td', 'p', t.total)); tb.appendChild(tr);
+    d.appendChild(tb);
+    d.appendChild(feuilleEl('p', 'ticket-merci', 'Merci, à bientôt\u00A0!'));
+    return d;
+  }
+  window.__dessinerTicket = function (t) { return dessinerTicket(t); };
+  var avecRefais = function (c) { return c.calc.length > 1 && typeof SANS_REFAIS === 'undefined'; };
+  function phrase(c) {
+    var s = c.calc, n = s.length;
+    if (n === 1) return s[0] + '.';
+    if (n === 2) return s[0] + ', et ' + s[1] + '.';
+    return s.slice(0, -1).join(' ; ') + ' ; et ' + s[n - 1] + '.';
+  }
+
+  function poser() {
+    if (pose >= paquet.length) { finir(); return; }
+    var c = paquet[pose++];
+    actuelle = c;
+    elC.textContent = c.c || '';
+    elC.hidden = !c.c;
+    if (elS) dessinerSupport(c.s || support, elS);
+    elQ.textContent = c.q;
+    elPouce.hidden = true; elPouce.textContent = c.aide || '';
+    bPouce.hidden = !c.aide;
+    elOk.hidden = true; elD.hidden = true; elEt.hidden = true; elEt.innerHTML = ''; bEnsuite.hidden = true;
+    elP.innerHTML = '';
+    elP.hidden = false;
+    var ecartees = 0;
+    propositions(c).forEach(function (texte) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = texte;
+      b.addEventListener('click', function () {
+        if (texte === c.b) {
+          b.classList.add('trouvee');
+          Array.prototype.forEach.call(elP.children, function (o) { if (o !== b) o.classList.add('ecartee'); });
+          elOk.querySelector('.calc').textContent = maj(phrase(c));
+          elOk.hidden = false; elD.hidden = true; bPouce.hidden = true;
+        } else {
+          b.classList.add('ecartee');
+          ecartees++;
+          if (ecartees === c.m.length) proposerMonCalcul(c);
+        }
+      });
+      elP.appendChild(b);
+    });
+  }
+  function proposerMonCalcul(c) {
+    Array.prototype.forEach.call(elP.children, function (o) {
+      if (o.textContent === c.b) o.classList.add('proposee'); else o.classList.add('ecartee');
+    });
+    elDRep.textContent = c.b;
+    elDCalc.textContent = phrase(c);
+    elD.hidden = false; elEt.hidden = true; elEt.innerHTML = ''; bEnsuite.hidden = true; bPouce.hidden = true;
+    document.getElementById('bRefais').hidden = !avecRefais(c);
+    elD.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  document.getElementById('bOui').addEventListener('click', poser);
+  document.getElementById('bRefais').addEventListener('click', function () {
+    var c = actuelle; if (!c) return;
+    elD.hidden = true; elEt.innerHTML = ''; elEt.hidden = false;
+    var k = 0;
+    function suivante() {
+      var li = document.createElement('li');
+      li.textContent = maj(c.calc[k]);
+      elEt.appendChild(li); k++;
+      if (k < c.calc.length) { bEnsuite.textContent = 'Et ensuite ?'; bEnsuite.hidden = false; }
+      else {
+        var fin = document.createElement('li'); fin.className = 'etape-fin';
+        fin.textContent = 'Ça fait ' + c.b + '.';
+        elEt.appendChild(fin);
+        bEnsuite.hidden = true;
+      }
+    }
+    bEnsuite.onclick = suivante;
+    suivante();
+  });
+  bPouce.addEventListener('click', function () { elPouce.hidden = false; bPouce.hidden = true; });
+
+  var bs = document.querySelectorAll('#niveaux .lvl-card');
+  Array.prototype.forEach.call(bs, function (b) {
+    function choisir() {
+      Array.prototype.forEach.call(bs, function (o) { o.classList.remove('active'); });
+      b.classList.add('active');
+      niveau = b.dataset.n;
+    }
+    b.addEventListener('click', choisir);
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(); }
+    });
+  });
+
+  document.getElementById('bJouer').addEventListener('click', function () { brasser(); poser(); montrer('jeu'); });
+  document.getElementById('bRejouer').addEventListener('click', function () { brasser(); poser(); montrer('jeu'); });
+  document.getElementById('bAccueil3').addEventListener('click', function () { montrer('accueil'); });
+  document.getElementById('bPasser').addEventListener('click', poser);
+  document.getElementById('bRegles').addEventListener('click', function () { montrer('regles'); });
+  document.getElementById('bAccueil1').addEventListener('click', function () { montrer('accueil'); });
+  document.getElementById('bAccueil2').addEventListener('click', function () { montrer('accueil'); });
+
+  /* « Imprimer cette partie » : le support en tête, les questions de la partie avec leurs
+     propositions à entourer ; les réponses en page 2 */
+  window.imprimerPartie = function () {
+    if (!paquet.length) brasser();
+    if (typeof imprimer === 'function') return imprimer(paquet, !ecrans.jeu.hidden && pose > 0 ? pose - 1 : 0);
+    var dansLeJeu = !ecrans.jeu.hidden && pose > 0;
+    var debut = dansLeJeu && !support ? pose - 1 : 0;
+    var n = Math.min(6, paquet.length), choisies = [];
+    for (var k = 0; k < n; k++) choisies.push(paquet[(debut + k) % paquet.length]);
+    var f = feuilleNeuve();
+    var p1 = feuilleOuvre('Les petites annonces', 'Pour chaque demande, écrivez le numéro de l’annonce qui convient.', 'jeu_petites_annonces');
+    if (support) { var sp = feuilleEl('div', 'f-support'); dessinerSupport(support, sp); p1.appendChild(sp); }
+    var g = feuilleEl('div', 'f-qcm'); g.style.setProperty('--n', 1);
+    var rep = feuilleEl('div', 'f-qcm'); rep.style.setProperty('--n', 1);
+    choisies.forEach(function (c, k) {
+      var q = feuilleEl('div', 'f-q f-large');
+      q.appendChild(feuilleEl('span', 'f-num', (k + 1) + '.'));
+      q.appendChild(feuilleEl('span', 'f-enonce', c.q));
+      var ch = feuilleEl('span', 'f-choix');
+      propositions(c).forEach(function (x) { ch.appendChild(feuilleEl('span', null, x)); });
+      q.appendChild(ch);
+      g.appendChild(q);
+      var r = feuilleEl('div', 'f-q f-sol f-large');
+      r.appendChild(feuilleEl('span', 'f-num', (k + 1) + '.'));
+      var e = feuilleEl('span', 'f-enonce');
+      e.appendChild(feuilleEl('strong', null, c.b));
+      e.appendChild(document.createTextNode(' : ' + phrase(c)));
+      r.appendChild(e);
+      rep.appendChild(r);
+    });
+    p1.appendChild(g);
+    feuilleFerme(p1); f.appendChild(p1);
+    var p2 = feuilleOuvre('Les petites annonces : les réponses', null, 'jeu_petites_annonces');
+    p2.appendChild(rep);
+    feuilleFerme(p2); f.appendChild(p2);
+    feuilleImprime('annonces');
+  };
+})();
+
+/* Les confettis de la trame commune, couleurs de la charte. */
+function confetti(){
+  var colors = ['#c9963a','#2a5c3f','#6b4c2a','#ede5d0','#c8922a'];
+  for (var i = 0; i < 36; i++) {
+    var el = document.createElement('div');
+    el.className = 'cp';
+    el.style.cssText = 'left:' + (10 + Math.random() * 80) + '%;'
+      + 'background:' + colors[0 | Math.random() * colors.length] + ';'
+      + 'animation-delay:' + (Math.random() * 0.8) + 's;'
+      + 'animation-duration:' + (2 + Math.random() * 1.5) + 's;'
+      + 'width:' + (6 + Math.random() * 8) + 'px;height:' + (6 + Math.random() * 8) + 'px;'
+      + 'border-radius:' + (Math.random() > 0.5 ? '50%' : '2px') + ';';
+    document.body.appendChild(el);
+    (function (e) { setTimeout(function () { e.remove(); }, 4000); })(el);
+  }
+}
+</script>
+
+<div id="feuille" aria-hidden="true"></div>
+<script id="impression">
+
+function feuilleEl(tag, cls, txt){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+}
+function feuilleOuvre(titre, consigne, adresse){
+  var p = feuilleEl('section', 'f-page');
+  var e = feuilleEl('div', 'f-entete');
+  var im = document.createElement('img');
+  im.src = 'logo-fleur.png'; im.alt = ''; im.width = 96; im.height = 96;
+  e.appendChild(im);
+  e.appendChild(feuilleEl('span', 'f-marque', 'Les Jardins de Célestine'));
+  p.appendChild(e);
+  p.appendChild(feuilleEl('h1', 'f-titre', titre));
+  if (consigne) p.appendChild(feuilleEl('p', 'f-consigne', consigne));
+  p._adresse = adresse;
+  return p;
+}
+/* Le pied de la feuille (6 novembre 2026) : l'adresse du jeu, la newsletter, et un petit QR code
+   discret à côté de l'adresse du site, qui mène à l'accueil des jeux, sans aucun suivi. */
+var FEUILLE_QR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="QR code vers jardinsdecelestine.com/jeux"><path fill="#222" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h4v1h-4zM16 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h3v1h-3zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h3v1h-3zM17 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM18 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM12 7h2v1h-2zM15 7h4v1h-4zM20 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h3v1h-3zM19 8h7v1h-7zM28 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM13 9h6v1h-6zM22 9h7v1h-7zM0 10h1v1h-1zM3 10h10v1h-10zM15 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM3 11h3v1h-3zM8 11h2v1h-2zM12 11h1v1h-1zM14 11h2v1h-2zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM27 11h2v1h-2zM1 12h3v1h-3zM5 12h3v1h-3zM11 12h4v1h-4zM16 12h2v1h-2zM20 12h2v1h-2zM27 12h1v1h-1zM0 13h3v1h-3zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM15 13h2v1h-2zM18 13h1v1h-1zM22 13h7v1h-7zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h2v1h-2zM13 14h3v1h-3zM17 14h2v1h-2zM20 14h1v1h-1zM23 14h4v1h-4zM28 14h1v1h-1zM0 15h1v1h-1zM3 15h3v1h-3zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h2v1h-2zM20 15h2v1h-2zM23 15h1v1h-1zM27 15h2v1h-2zM1 16h1v1h-1zM6 16h2v1h-2zM9 16h1v1h-1zM11 16h3v1h-3zM17 16h5v1h-5zM23 16h1v1h-1zM27 16h1v1h-1zM0 17h3v1h-3zM8 17h1v1h-1zM10 17h9v1h-9zM21 17h5v1h-5zM27 17h2v1h-2zM3 18h1v1h-1zM5 18h5v1h-5zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h3v1h-3zM26 18h1v1h-1zM28 18h1v1h-1zM2 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h3v1h-3zM14 19h1v1h-1zM16 19h2v1h-2zM19 19h1v1h-1zM23 19h1v1h-1zM27 19h2v1h-2zM0 20h2v1h-2zM3 20h2v1h-2zM6 20h3v1h-3zM10 20h1v1h-1zM12 20h4v1h-4zM17 20h1v1h-1zM19 20h7v1h-7zM28 20h1v1h-1zM8 21h3v1h-3zM12 21h1v1h-1zM15 21h2v1h-2zM18 21h3v1h-3zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h7v1h-7zM8 22h3v1h-3zM12 22h4v1h-4zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h3v1h-3zM17 23h4v1h-4zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h3v1h-3zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h7v1h-7zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM10 25h2v1h-2zM13 25h3v1h-3zM17 25h2v1h-2zM20 25h2v1h-2zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM10 26h2v1h-2zM13 26h3v1h-3zM18 26h2v1h-2zM21 26h1v1h-1zM25 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h3v1h-3zM14 27h2v1h-2zM17 27h2v1h-2zM20 27h1v1h-1zM22 27h4v1h-4zM27 27h2v1h-2zM0 28h7v1h-7zM8 28h1v1h-1zM11 28h5v1h-5zM17 28h1v1h-1zM20 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg>';
+function feuilleFerme(p){
+  var pied = feuilleEl('div', 'f-pied');
+  /* une ligne de plus, mais un pied pas plus haut qu'avant : lettres un peu plus petites,
+     marges resserrées (aucune feuille ne doit gagner une page) */
+  pied.style.display = 'flex'; pied.style.alignItems = 'center'; pied.style.gap = '4mm';
+  pied.style.marginTop = '2mm'; pied.style.paddingTop = '1.5mm'; pied.style.lineHeight = '1.2';
+  var txt = feuilleEl('div', 'f-pied-txt');
+  txt.style.flex = '1 1 auto'; txt.style.minWidth = '0';
+  var l1 = feuilleEl('p', 'f-site', 'jardinsdecelestine.com · jardinsdecelestine@gmail.com');
+  var l2 = feuilleEl('p', 'f-jeu', 'Ce jeu est gratuit en ligne : jardinsdecelestine.com/' + p._adresse);
+  var l3 = feuilleEl('p', 'f-jeu', 'Un cahier de jeux dans votre boîte e-mail, avec la newsletter : inscription sur jardinsdecelestine.com');
+  l1.style.fontSize = '11pt'; l2.style.fontSize = '9.5pt'; l3.style.fontSize = '9.5pt';
+  txt.appendChild(l1); txt.appendChild(l2); txt.appendChild(l3);
+  pied.appendChild(txt);
+  var qr = feuilleEl('div', 'f-qr');
+  qr.style.flex = '0 0 12mm'; qr.style.width = '12mm'; qr.style.height = '12mm';
+  qr.innerHTML = FEUILLE_QR;
+  pied.appendChild(qr);
+  p.appendChild(pied);
+}
+function feuilleImprime(jeu){
+  /* compteur Google Analytics : un évènement par impression, nommé d'après le jeu
+     (JDC.mesure ne part pas avec ?sans-mesure=1) */
+  try { if (window.JDC && JDC.mesure) JDC.mesure('impression_' + jeu, {}); } catch (e) {}
+  document.body.classList.add('imprime');
+  var attente = [].slice.call(document.querySelectorAll('#feuille img')).filter(function(i){ return !i.complete; });
+  var lance = false;
+  function go(){ if (lance) return; lance = true; window.print(); }
+  function fin(){ if (--n <= 0) go(); }
+  var n = attente.length;
+  if (!n) return go();
+  attente.forEach(function(i){ i.addEventListener('load', fin); i.addEventListener('error', fin); });
+  setTimeout(go, 5000);
+}
+window.addEventListener('afterprint', function(){
+  document.body.classList.remove('imprime');
+});
+function feuilleNeuve(){
+  var f = document.getElementById('feuille');
+  /* la feuille doit être un enfant direct de <body> (une balise restée
+     ouverte dans la page peut l'avoir rangée dans un bloc caché) */
+  if (f.parentNode !== document.body) document.body.appendChild(f);
+  f.textContent = '';
+  return f;
+}
+function feuilleCap(m){ return m.charAt(0).toUpperCase() + m.slice(1); }
+/* des cadres côte à côte, n par ligne */
+function feuilleBoites(textes, n){
+  var b = feuilleEl('div', 'f-boites');
+  b.style.setProperty('--n', n);
+  /* une seule taille de lettres par cadre : 15 pt dès qu'un texte est long */
+  var long = textes.some(function(t){ return t.length >= 10; });
+  textes.forEach(function(t){
+    b.appendChild(feuilleEl('span', 'f-mot' + (long ? ' f-long' : ''), t));
+  });
+  return b;
+}
+/* des lignes numérotées pour écrire */
+function feuilleLignes(nb){
+  var ol = feuilleEl('ol', 'f-lignes');
+  for (var i = 0; i < nb; i++) ol.appendChild(feuilleEl('li', null, (i + 1) + '.'));
+  return ol;
+}
+function feuilleReponses(lignes){
+  var ol = feuilleEl('ol', 'f-rep');
+  lignes.forEach(function(t){ ol.appendChild(feuilleEl('li', null, t)); });
+  return ol;
+}
+</script>
+</body>
+</html>
