@@ -209,10 +209,8 @@ html.contraste .barre{background:#000}
 /* ══ La Récré : inscription et numéros parus ══ */
 .recre-une .une-texte{flex-basis:100%}
 .petit{font-size:.95rem!important;color:var(--encre2)!important}
-.numero{display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--papier);border:1px solid var(--trait);border-radius:12px}
-.numero strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem}
-.numero span{color:var(--encre2)}
-.numero .btn{align-self:flex-start;min-height:46px;font-size:1rem;padding:0 20px}
+#parus{display:flex;flex-wrap:wrap;gap:14px 16px}
+.numero .btn{min-height:52px;font-size:1.0625rem;padding:0 24px}
 
 .carte.attente{display:none!important}
 .vig,.vig:hover{text-decoration:none}

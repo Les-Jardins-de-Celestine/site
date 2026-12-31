@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jardinsdecelestine.com/</loc></url>
-  <url><loc>https://jardinsdecelestine.com/jeux</loc></url>
   <url><loc>https://jardinsdecelestine.com/projet</loc></url>
   <url><loc>https://jardinsdecelestine.com/pourquoi</loc></url>
   <url><loc>https://jardinsdecelestine.com/amis</loc></url>
@@ -83,7 +82,6 @@
   <url><loc>https://jardinsdecelestine.com/jeu_enquete_sandwich</loc></url>
   <url><loc>https://jardinsdecelestine.com/jeu_enquete_tarte_groupe</loc></url>
   <url><loc>https://jardinsdecelestine.com/jeu_enquete_vase_groupe</loc></url>
-  <url><loc>https://jardinsdecelestine.com/recre</loc></url>
   <url><loc>https://jardinsdecelestine.com/jeu_qui_a_fait_quoi</loc></url>
   <url><loc>https://jardinsdecelestine.com/jeu_commission</loc></url>
   <url><loc>https://jardinsdecelestine.com/jeu_proverbes</loc></url>
@@ -99,4 +97,7 @@
   <url><loc>https://jardinsdecelestine.com/jeu_quel_son</loc></url>
   <url><loc>https://jardinsdecelestine.com/jeu_suite_sons</loc></url>
   <url><loc>https://jardinsdecelestine.com/jeu_nom_image</loc></url>
+  <url><loc>https://jardinsdecelestine.com/espace-jeux/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://jardinsdecelestine.com/espace-jeux/tous</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://jardinsdecelestine.com/espace-jeux/recre</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

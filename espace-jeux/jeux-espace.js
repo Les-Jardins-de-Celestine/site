@@ -660,132 +660,132 @@ window.JDC_BETA = {
   {
    "n": 1,
    "date": "2027-01-05",
-   "pdf": "recre/la-recre-des-jardins-01.pdf"
+   "pdf": "numeros/la-recre-des-jardins-01.pdf"
   },
   {
    "n": 2,
    "date": "2027-01-19",
-   "pdf": "recre/la-recre-des-jardins-02.pdf"
+   "pdf": "numeros/la-recre-des-jardins-02.pdf"
   },
   {
    "n": 3,
    "date": "2027-02-02",
-   "pdf": "recre/la-recre-des-jardins-03.pdf"
+   "pdf": "numeros/la-recre-des-jardins-03.pdf"
   },
   {
    "n": 4,
    "date": "2027-02-16",
-   "pdf": "recre/la-recre-des-jardins-04.pdf"
+   "pdf": "numeros/la-recre-des-jardins-04.pdf"
   },
   {
    "n": 5,
    "date": "2027-03-02",
-   "pdf": "recre/la-recre-des-jardins-05.pdf"
+   "pdf": "numeros/la-recre-des-jardins-05.pdf"
   },
   {
    "n": 6,
    "date": "2027-03-16",
-   "pdf": "recre/la-recre-des-jardins-06.pdf"
+   "pdf": "numeros/la-recre-des-jardins-06.pdf"
   },
   {
    "n": 7,
    "date": "2027-03-30",
-   "pdf": "recre/la-recre-des-jardins-07.pdf"
+   "pdf": "numeros/la-recre-des-jardins-07.pdf"
   },
   {
    "n": 8,
    "date": "2027-04-13",
-   "pdf": "recre/la-recre-des-jardins-08.pdf"
+   "pdf": "numeros/la-recre-des-jardins-08.pdf"
   },
   {
    "n": 9,
    "date": "2027-04-27",
-   "pdf": "recre/la-recre-des-jardins-09.pdf"
+   "pdf": "numeros/la-recre-des-jardins-09.pdf"
   },
   {
    "n": 10,
    "date": "2027-05-11",
-   "pdf": "recre/la-recre-des-jardins-10.pdf"
+   "pdf": "numeros/la-recre-des-jardins-10.pdf"
   },
   {
    "n": 11,
    "date": "2027-05-25",
-   "pdf": "recre/la-recre-des-jardins-11.pdf"
+   "pdf": "numeros/la-recre-des-jardins-11.pdf"
   },
   {
    "n": 12,
    "date": "2027-06-08",
-   "pdf": "recre/la-recre-des-jardins-12.pdf"
+   "pdf": "numeros/la-recre-des-jardins-12.pdf"
   },
   {
    "n": 13,
    "date": "2027-06-22",
-   "pdf": "recre/la-recre-des-jardins-13.pdf"
+   "pdf": "numeros/la-recre-des-jardins-13.pdf"
   },
   {
    "n": 14,
    "date": "2027-07-06",
-   "pdf": "recre/la-recre-des-jardins-14.pdf"
+   "pdf": "numeros/la-recre-des-jardins-14.pdf"
   },
   {
    "n": 15,
    "date": "2027-07-20",
-   "pdf": "recre/la-recre-des-jardins-15.pdf"
+   "pdf": "numeros/la-recre-des-jardins-15.pdf"
   },
   {
    "n": 16,
    "date": "2027-08-03",
-   "pdf": "recre/la-recre-des-jardins-16.pdf"
+   "pdf": "numeros/la-recre-des-jardins-16.pdf"
   },
   {
    "n": 17,
    "date": "2027-08-17",
-   "pdf": "recre/la-recre-des-jardins-17.pdf"
+   "pdf": "numeros/la-recre-des-jardins-17.pdf"
   },
   {
    "n": 18,
    "date": "2027-08-31",
-   "pdf": "recre/la-recre-des-jardins-18.pdf"
+   "pdf": "numeros/la-recre-des-jardins-18.pdf"
   },
   {
    "n": 19,
    "date": "2027-09-14",
-   "pdf": "recre/la-recre-des-jardins-19.pdf"
+   "pdf": "numeros/la-recre-des-jardins-19.pdf"
   },
   {
    "n": 20,
    "date": "2027-09-28",
-   "pdf": "recre/la-recre-des-jardins-20.pdf"
+   "pdf": "numeros/la-recre-des-jardins-20.pdf"
   },
   {
    "n": 21,
    "date": "2027-10-12",
-   "pdf": "recre/la-recre-des-jardins-21.pdf"
+   "pdf": "numeros/la-recre-des-jardins-21.pdf"
   },
   {
    "n": 22,
    "date": "2027-10-26",
-   "pdf": "recre/la-recre-des-jardins-22.pdf"
+   "pdf": "numeros/la-recre-des-jardins-22.pdf"
   },
   {
    "n": 23,
    "date": "2027-11-09",
-   "pdf": "recre/la-recre-des-jardins-23.pdf"
+   "pdf": "numeros/la-recre-des-jardins-23.pdf"
   },
   {
    "n": 24,
    "date": "2027-11-23",
-   "pdf": "recre/la-recre-des-jardins-24.pdf"
+   "pdf": "numeros/la-recre-des-jardins-24.pdf"
   },
   {
    "n": 25,
    "date": "2027-12-07",
-   "pdf": "recre/la-recre-des-jardins-25.pdf"
+   "pdf": "numeros/la-recre-des-jardins-25.pdf"
   },
   {
    "n": 26,
    "date": "2027-12-21",
-   "pdf": "recre/la-recre-des-jardins-26.pdf"
+   "pdf": "numeros/la-recre-des-jardins-26.pdf"
   }
  ]
 };

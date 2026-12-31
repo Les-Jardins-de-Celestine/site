@@ -224,10 +224,12 @@
     if (!reste) rien();
     nums.forEach(function (r) {
       var el = document.createElement('div'); el.className = 'numero'; el.hidden = true;
-      el.innerHTML = '<strong></strong><span></span><a class="btn btn-plein" download>Télécharger le numéro</a>';
-      el.querySelector('strong').textContent = 'N° ' + r.n;
-      el.querySelector('span').textContent = 'Paru le ' + enLettres(jour(r.date));
-      var a = el.querySelector('a'); a.href = r.pdf;
+      // Un bouton par numéro, « N° 1 du 5 janvier 2027 » : la phrase au-dessus dit déjà qu'il se télécharge (choix de Flo, 31 décembre 2026).
+      // L'étiquette, invisible, dit « Télécharger… » à qui écoute la page avec un lecteur d'écran.
+      var nom = 'N° ' + r.n + ' du ' + enLettres(jour(r.date));
+      el.innerHTML = '<a class="btn btn-plein" download></a>';
+      var a = el.querySelector('a'); a.href = r.pdf; a.textContent = nom;
+      a.setAttribute('aria-label', 'Télécharger le n° ' + r.n + ' du ' + enLettres(jour(r.date)));
       a.addEventListener('click', function () { if (apres) apres.hidden = false; });
       parus.appendChild(el);
       fetch(r.pdf, { method: 'HEAD' }).then(function (x) { if (x.ok) el.hidden = false; }).catch(function () {})
