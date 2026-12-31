@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>La suite de sons · Les Jardins de Célestine</title>
-<meta name="description" content="Quelques sons à la suite, chaque image s'allume avec son son : les refaire dans le même ordre. Sans score et sans chrono. Gratuit, sans inscription.">
+<meta name="description" content="Quelques sons à la suite, à refaire dans le même ordre. Au niveau Simple, chaque image s'allume avec son son. Sans score et sans chrono. Gratuit, sans inscription.">
 <link rel="canonical" href="https://jardinsdecelestine.com/jeu_suite_sons">
 <!-- LIGNE À SUPPRIMER LE JOUR DE LA PUBLICATION : tant qu'elle est là, la
      page n'est pas référencée. C'est voulu, elle n'est pas encore validée. -->
@@ -26,7 +26,7 @@
  "@context": "https://schema.org",
  "@type": "Game",
  "name": "La suite de sons",
- "description": "Quelques sons à la suite, chaque image s'allume avec son son : les refaire dans le même ordre. Sans score et sans chrono. Gratuit, sans inscription.",
+ "description": "Quelques sons à la suite, à refaire dans le même ordre. Au niveau Simple, chaque image s'allume avec son son. Sans score et sans chrono. Gratuit, sans inscription.",
  "url": "https://jardinsdecelestine.com/jeu_suite_sons",
  "inLanguage": "fr",
  "isAccessibleForFree": true,
@@ -211,7 +211,7 @@ body.en-jeu .jdc-apropos{display:none;}
 <details class="jdc-apropos">
 <summary>À propos de ce jeu</summary>
 <div class="corps">
-<p><strong>La suite de sons</strong> · Le jeu fait entendre quelques sons à la suite, chaque image s'allume avec son son. On les refait ensuite dans le même ordre en montrant les images. Réussie, la suite s'allonge d'un son.</p>
+<p><strong>La suite de sons</strong> · Le jeu fait entendre quelques sons à la suite. Au niveau Simple, chaque image s'allume avec son son. On les refait ensuite dans le même ordre en montrant les images. Réussie, la suite s'allonge d'un son.</p>
 <p>Il n'y a pas de temps limite. Si on se trompe, rien n'est dit : on réécoute la même suite. On peut aussi la réécouter ou passer à la suivante quand on veut.</p>
 <h2>Ce que ce jeu n'est pas</h2>
 <p>Il n'y a ni compte à créer, ni adresse à donner, ni application à installer, ni publicité, ni chronomètre, ni score. Ce jeu est une activité de loisir, sans valeur médicale.</p>
@@ -441,7 +441,7 @@ function retourAccueil(){
 
 /* ════════ La suite ════════
    Quelques images restent à l'écran toute la partie. Le jeu fait entendre
-   une suite de leurs sons (chaque image s'allume avec son son), puis on la
+   une suite de leurs sons (au niveau Simple, chaque image s'allume avec son son), puis on la
    refait dans le même ordre. Réussie, la suite s'allonge d'un son. Pas de
    temps limite. Si on se trompe, rien n'est dit : on réécoute la même suite. */
 var LONGUEURS = { facile: [2, 3, 4], moyen: [2, 3, 4, 5], difficile: [3, 4, 5, 6] };
@@ -530,7 +530,9 @@ function jouerSuite(){
       return;
     }
     var s = PAR_ID[S.seq[k]], c = carteDe(s.id);
-    c.classList.add('allume');
+    // L'image ne s'allume pendant l'écoute qu'au niveau Simple : aux deux autres niveaux,
+    // on retrouve l'image à l'oreille. Demandé par Flo le 30 décembre 2026.
+    if(niveau === 'facile') c.classList.add('allume');
     points(k + 1);
     jouerSon(s.id, s.c, EXTRAIT);
     S.minuteur = setTimeout(function(){

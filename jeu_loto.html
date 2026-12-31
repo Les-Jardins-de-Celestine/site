@@ -879,6 +879,7 @@ function startGame(){
     sz: cfg.sz,
     n: cfg.n,
     winMode: cfg.win,
+    lvl: cfg.lvl,
     pool: pool,
     drawn: [],        // indices dans pool tirés
     drawCount: 0,
@@ -952,6 +953,9 @@ function drawNext(){
 }
 
 function highlightItem(item){
+  // Cette aide n'existe qu'au niveau Simple : aux deux autres niveaux, rien ne bouge
+  // sur le carton avant le clic. Demandé par Flo le 30 décembre 2026.
+  if(G.lvl!==1) return;
   // Pulse les cartons qui ont cet item
   document.querySelectorAll('.carton-cell').forEach(el=>{
     if(el.dataset.name===item.n && !el.classList.contains('cochee')){
